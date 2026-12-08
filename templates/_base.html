@@ -1,3 +1,4 @@
+{% import "_icones.html" as ic -%}
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -69,14 +70,38 @@
           "postalCode": "30120-020",
           "addressCountry": "BR"
         },
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "contactType": "customer service",
-          "telephone": "+55-31-3201-4412",
-          "email": "faleconosco@copetro.org.br",
-          "areaServed": "BR",
-          "availableLanguage": "Portuguese"
-        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "08:00",
+            "closes": "12:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "13:00",
+            "closes": "17:00"
+          }
+        ],
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "telephone": "+55-31-3201-4412",
+            "email": "faleconosco@copetro.org.br",
+            "areaServed": "BR",
+            "availableLanguage": "Portuguese"
+          },
+          {
+            "@type": "ContactPoint",
+            "contactType": "Ouvidoria",
+            "telephone": "+55-800-042-0003",
+            "email": "ouvidoria@copetro.org.br",
+            "areaServed": "BR",
+            "availableLanguage": "Portuguese"
+          }
+        ],
         "sameAs": ["https://www.instagram.com/copetro_mg/"],
         "knowsAbout": [
           "Cooperativismo de crédito",
@@ -162,12 +187,18 @@
   <!-- Barra de utilidades: canais que precisam estar sempre a um clique -->
   <div class="topbar" role="region" aria-label="Atalhos de atendimento">
     <div class="container topbar__inner">
-      <a class="topbar__phone" href="tel:+553132014412">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4.5 5.5h4l1.6 4-2 1.4a12 12 0 0 0 5 5l1.4-2 4 1.6v4a1.4 1.4 0 0 1-1.6 1.4A16.5 16.5 0 0 1 3.1 7.1 1.4 1.4 0 0 1 4.5 5.5z"/>
-        </svg>
-        (31) 3201-4412
-      </a>
+      <div class="topbar__contatos">
+        <a class="topbar__phone" href="tel:{{ contatos.telefone_link }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 5.5h4l1.6 4-2 1.4a12 12 0 0 0 5 5l1.4-2 4 1.6v4a1.4 1.4 0 0 1-1.6 1.4A16.5 16.5 0 0 1 3.1 7.1 1.4 1.4 0 0 1 4.5 5.5z"/>
+          </svg>
+          {{ contatos.telefone }}
+        </a>
+        <a class="topbar__phone topbar__whats" href="{{ whatsapp_link() }}" target="_blank" rel="noopener">
+          {{ ic.whatsapp(15) }}
+          WhatsApp
+        </a>
+      </div>
       <nav class="topbar__nav" aria-label="Canais de atendimento">
         <a href="/ouvidoria">Ouvidoria</a>
         <a href="/regulamentacoes">Regulamentações</a>
@@ -238,17 +269,20 @@
             <li><a href="/regulamentacoes">Regulamentações</a></li>
             <li><a href="/onde-estamos">Onde estamos</a></li>
             <li><a href="/acessibilidade">Acessibilidade</a></li>
-            <li><a href="tel:+553132014412">(31) 3201-4412</a></li>
+            <li><a href="tel:{{ contatos.telefone_link }}">{{ contatos.telefone }}</a></li>
+            <li><a href="{{ whatsapp_link() }}" target="_blank" rel="noopener">WhatsApp {{ contatos.whatsapp }}</a></li>
           </ul>
-        </div>
-
-        <div class="nav__cta-mobile">
-          <span class="btn btn--primary btn--sm is-disabled" aria-disabled="true" title="Em breve">Área do Associado</span>
         </div>
       </nav>
 
+      <!-- Acesso fixo no canto superior direito, em todas as larguras.
+           Ainda sem destino: a Área do Associado está em desenvolvimento. -->
       <div class="header__cta">
-        <span class="btn btn--primary btn--sm is-disabled" aria-disabled="true" title="Em breve">Área do Associado</span>
+        <span class="btn btn--primary btn--sm is-disabled header__acesso" aria-disabled="true" title="Em breve">
+          {{ ic.pessoa(17) }}
+          <span><span class="header__acesso-extra">Área do </span>Associado</span>
+          <span class="header__breve">em breve</span>
+        </span>
       </div>
     </div>
   </header>
@@ -303,8 +337,9 @@
           <p class="footer__title">A Copetro</p>
           <ul>
             <li><a href="/a-copetro">Quem Somos</a></li>
-            <li><a href="{{ url_for('static', filename='docs/EstatutoPDF.pdf') }}" target="_blank" rel="noopener">Estatuto</a></li>
-            <li><a href="/regulamentacoes">Regulamentações</a></li>
+            <li><a href="/a-copetro#conselheiros">Conselhos e Diretoria</a></li>
+            <li><a href="{{ url_for('static', filename='docs/Estatuto-Social-Copetro-AGE-2024.pdf') }}" target="_blank" rel="noopener">Estatuto Social</a></li>
+            <li><a href="/regulamentacoes">Políticas e documentos</a></li>
             <li><a href="/cooperativismo">Cooperativismo</a></li>
           </ul>
         </div>
@@ -313,26 +348,57 @@
           <p class="footer__title">Soluções</p>
           <ul>
             <li><a href="/emprestimo">Empréstimo</a></li>
-            <li><a href="/emprestimo#simulador">Simule seu empréstimo</a></li>
+            <li><a href="/emprestimo#solicitar">Solicitar empréstimo</a></li>
             <li><a href="/convenios">Convênios</a></li>
+            <li><a href="/conteudos">Conteúdos</a></li>
             <li><span class="footer__soon">Área do Associado <em>(em breve)</em></span></li>
+            <li><span class="footer__soon">Aplicativo Copetro <em>(em breve)</em></span></li>
           </ul>
         </div>
 
         <div class="footer__col">
-          <p class="footer__title">Atendimento</p>
+          <p class="footer__title">Ajuda</p>
           <ul>
-            <li><a href="tel:+553132014412">(31) 3201-4412</a></li>
-            <li><a href="mailto:faleconosco@copetro.org.br">faleconosco@copetro.org.br</a></li>
             <li><a href="/fale-conosco">Fale Conosco</a></li>
             <li><a href="/fale-conosco#faq">Dúvidas frequentes</a></li>
             <li><a href="/ouvidoria">Ouvidoria</a></li>
             <li><a href="/canal-de-denuncias">Canal de Denúncias</a></li>
             <li><a href="/onde-estamos">Onde estamos</a></li>
-            <li><a href="https://www.instagram.com/copetro_mg/" target="_blank" rel="noopener">@copetro_mg</a></li>
+            <li><a href="/acessibilidade">Acessibilidade</a></li>
           </ul>
+        </div>
+      </div>
+
+      <!-- Contatos agrupados por canal -->
+      <div class="footer__contatos">
+        <div class="footer__contato">
+          <p class="footer__title">Atendimento</p>
+          <p>
+            <a href="tel:{{ contatos.telefone_link }}">{{ contatos.telefone }}</a><br>
+            <a href="{{ whatsapp_link() }}" target="_blank" rel="noopener">WhatsApp {{ contatos.whatsapp }}</a><br>
+            <a href="mailto:{{ contatos.email }}">{{ contatos.email }}</a>
+          </p>
+          <p class="footer__horario">{{ contatos.horario }}</p>
+        </div>
+        <div class="footer__contato">
+          <p class="footer__title">Ouvidoria</p>
+          <p>
+            <a href="tel:{{ contatos.ouvidoria_link }}">{{ contatos.ouvidoria }}</a><br>
+            <a href="mailto:{{ contatos.ouvidoria_email }}">{{ contatos.ouvidoria_email }}</a>
+          </p>
+        </div>
+        <div class="footer__contato">
+          <p class="footer__title">{{ contatos.ilicitudes_nome }}</p>
+          <p>
+            <a href="tel:{{ contatos.ilicitudes_link }}">{{ contatos.ilicitudes }}</a><br>
+            {{ contatos.ilicitudes_horario }}, pode ser anônimo
+          </p>
+        </div>
+        <div class="footer__contato">
+          <p class="footer__title">Sede</p>
           <address class="footer__address">
             Avenida Paraná, 485, 5º andar, Centro<br>Belo Horizonte, MG, 30120-020<br>
+            Ao lado dos Correios da Avenida Paraná<br>
             <span class="footer__cnpj">CNPJ 26.758.433/0001-02</span>
           </address>
         </div>
@@ -354,6 +420,9 @@
               <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
             </svg>
           </a>
+          <a href="{{ whatsapp_link() }}" target="_blank" rel="noopener" aria-label="WhatsApp da Copetro">
+            {{ ic.whatsapp(18) }}
+          </a>
           <a href="/fale-conosco" aria-label="Fale conosco">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M4 5h16v14H4z"/>
@@ -364,6 +433,16 @@
       </div>
     </div>
   </footer>
+
+  <!-- WhatsApp sempre à mão: fixo no canto inferior direito de todas as páginas.
+       Fica abaixo do banner de cookies (z-index) e some com o menu mobile aberto. -->
+  <aside aria-label="Atendimento pelo WhatsApp">
+    <a class="whats-flutuante" href="{{ whatsapp_link() }}" target="_blank" rel="noopener"
+       aria-label="Fale no WhatsApp com a Copetro (abre em nova aba)">
+      {{ ic.whatsapp(28) }}
+      <span class="whats-flutuante__texto" aria-hidden="true">Fale no WhatsApp</span>
+    </a>
+  </aside>
 
   <!-- VLibras: tradutor para Libras mantido pelo Governo Federal -->
   <div vw class="enabled">

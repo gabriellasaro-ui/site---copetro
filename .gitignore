@@ -8,7 +8,7 @@ __pycache__/
 *.log
 
 # dados editados pelo painel (posts e imagens enviadas): ficam no volume, nao no git
-data/
+/data/
 
 # gerados no build (scripts/minificar.py)
 static/css/*.min.css

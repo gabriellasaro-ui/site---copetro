@@ -1,8 +1,9 @@
 {% extends "_base.html" %}
+{% import "_icones.html" as ic %}
 {% set page = 'fale-conosco' %}
 
-{% block title %}Fale conosco: telefone, e-mail e atendimento | Copetro{% endblock %}
-{% block description %}Fale com a Copetro: canais de atendimento, dúvidas frequentes e como se associar à cooperativa.{% endblock %}
+{% block title %}Fale conosco: telefone, WhatsApp e e-mail | Copetro{% endblock %}
+{% block description %}Fale com a Copetro por telefone, WhatsApp ou e-mail, de segunda a sexta, das 08h às 12h e das 13h às 17h. Dúvidas frequentes e como se associar.{% endblock %}
 
 {% block schema %}
 <script type="application/ld+json">
@@ -62,15 +63,15 @@
       "name": "Como acesso a Área do Associado?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "O acesso é feito com as credenciais enviadas no momento do cadastro."
+        "text": "A Área do Associado está em desenvolvimento. Assim que estiver disponível, o acesso será feito com as credenciais enviadas no momento do cadastro."
       }
     },
     {
       "@type": "Question",
-      "name": "Como simulo um empréstimo na Copetro?",
+      "name": "Como solicito um empréstimo na Copetro?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Use o simulador na página de Empréstimo para estimar o valor da parcela e, em seguida, solicite uma proposta com as condições do seu perfil."
+        "text": "Escolha a modalidade na página de Empréstimo e envie a solicitação pelo formulário ou pelo WhatsApp. A simulação é feita pela Copetro, com as taxas vigentes, e a equipe retorna com as condições para o seu caso."
       }
     },
     {
@@ -109,19 +110,31 @@
         <span class="eyebrow">Atendimento</span>
         <h2>Canais de atendimento</h2>
         <p class="lead" style="margin-top:1rem;">
-          Escolha o canal mais prático para você. Nosso time responde em horário comercial.
+          Escolha o canal mais prático para você.
         </p>
 
         <div style="margin-top:2rem;">
           <div class="channel">
-            <span class="channel__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4.5 5.5h4l1.6 4-2 1.4a12 12 0 0 0 5 5l1.4-2 4 1.6v4a1.4 1.4 0 0 1-1.6 1.4A16.5 16.5 0 0 1 3.1 7.1 1.4 1.4 0 0 1 4.5 5.5z"/>
-              </svg>
-            </span>
+            <span class="channel__icon">{{ ic.relogio() }}</span>
+            <div>
+              <h3>Horário de atendimento</h3>
+              <p>{{ contatos.horario }}.</p>
+            </div>
+          </div>
+
+          <div class="channel">
+            <span class="channel__icon">{{ ic.whatsapp(22) }}</span>
+            <div>
+              <h3>WhatsApp</h3>
+              <p><a href="{{ whatsapp_link() }}" target="_blank" rel="noopener">{{ contatos.whatsapp }}</a></p>
+            </div>
+          </div>
+
+          <div class="channel">
+            <span class="channel__icon">{{ ic.telefone() }}</span>
             <div>
               <h3>Telefone</h3>
-              <p><a href="tel:+553132014412">(31) 3201-4412</a></p>
+              <p><a href="tel:{{ contatos.telefone_link }}">{{ contatos.telefone }}</a></p>
             </div>
           </div>
 
@@ -147,6 +160,27 @@
             <div>
               <h3>Instagram</h3>
               <p><a href="https://www.instagram.com/copetro_mg/" target="_blank" rel="noopener">@copetro_mg</a></p>
+            </div>
+          </div>
+
+          <div class="channel">
+            <span class="channel__icon">{{ ic.celular() }}</span>
+            <div>
+              <h3>Aplicativo Copetro <span class="selo-breve">Em breve</span></h3>
+              <p>Em fase de integração para chegar à App Store e ao Google Play.</p>
+            </div>
+          </div>
+
+          <div class="channel">
+            <span class="channel__icon">{{ ic.fone_ouvidoria() }}</span>
+            <div>
+              <h3>Ouvidoria e {{ contatos.ilicitudes_nome|lower }}</h3>
+              <p>
+                Ouvidoria: <a href="tel:{{ contatos.ouvidoria_link }}">{{ contatos.ouvidoria }}</a>
+                · <a href="/ouvidoria">saiba mais</a><br>
+                {{ contatos.ilicitudes_nome }}: <a href="tel:{{ contatos.ilicitudes_link }}">{{ contatos.ilicitudes }}</a>
+                · <a href="/canal-de-denuncias">saiba mais</a>
+              </p>
             </div>
           </div>
         </div>
@@ -205,6 +239,15 @@
             </p>
           </div>
         </form>
+
+        <!-- Atalho para quem prefere conversar direto -->
+        <div class="whats-pos-form whats-pos-form--dentro">
+          <p>Prefere conversar direto?</p>
+          <a class="btn btn--whats btn--block" href="{{ whatsapp_link() }}" target="_blank" rel="noopener">
+            {{ ic.whatsapp(20) }}
+            Falar no WhatsApp
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -217,7 +260,7 @@
       <span class="eyebrow">Atendimento presencial</span>
       <h2>Onde nos encontrar</h2>
       <p>
-        A sede da Copetro fica no Centro de Belo Horizonte, a poucos passos da Praça Sete.
+        A sede da Copetro fica no Centro de Belo Horizonte, ao lado dos Correios da Avenida Paraná.
       </p>
     </div>
 
@@ -248,7 +291,8 @@
             <address>
               Avenida Paraná, 485, 5º andar<br>
               Centro, Belo Horizonte, MG<br>
-              CEP 30120-020
+              CEP 30120-020<br>
+              Ao lado dos Correios da Avenida Paraná
             </address>
           </div>
         </div>
@@ -260,8 +304,8 @@
             </svg>
           </span>
           <div>
-            <h3>Horário</h3>
-            <p>Segunda a sexta, em horário comercial.</p>
+            <h3>Horário de atendimento</h3>
+            <p>{{ contatos.horario }}.</p>
           </div>
         </div>
 
@@ -383,15 +427,16 @@
 
       <div class="accordion__item">
         <button class="accordion__trigger" type="button" data-accordion-trigger aria-expanded="false" aria-controls="faq-4">
-          Como simulo um empréstimo?
+          Como solicito um empréstimo?
           <span class="accordion__sign" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           </span>
         </button>
         <div class="accordion__panel" id="faq-4">
           <p>
-            Use o <a href="/emprestimo#simulador">simulador de empréstimo</a> para estimar o valor
-            da parcela. Em seguida, solicite uma proposta com as condições do seu perfil.
+            Escolha a modalidade na <a href="/emprestimo">página de Empréstimo</a> e envie a
+            solicitação pelo formulário ou pelo WhatsApp. A simulação é feita pela Copetro, com
+            as taxas vigentes, e a equipe retorna com as condições para o seu caso.
           </p>
         </div>
       </div>

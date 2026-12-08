@@ -1,4 +1,5 @@
 {% extends "_base.html" %}
+{% import "_icones.html" as ic %}
 {% set page = 'ouvidoria' %}
 
 {% block title %}Ouvidoria: reclamações e sugestões | Copetro{% endblock %}
@@ -122,8 +123,28 @@
               </svg>
             </span>
             <div>
-              <h3>Telefone</h3>
-              <p><a href="tel:08000420003">0800 042 0003</a></p>
+              <h3>Telefone da Ouvidoria</h3>
+              <p><a href="tel:{{ contatos.ouvidoria_link }}">{{ contatos.ouvidoria }}</a> (ligação gratuita)</p>
+            </div>
+          </div>
+
+          <div class="channel">
+            <span class="channel__icon">{{ ic.escudo() }}</span>
+            <div>
+              <h3>{{ contatos.ilicitudes_nome }}</h3>
+              <p>
+                <a href="tel:{{ contatos.ilicitudes_link }}">{{ contatos.ilicitudes }}</a>,
+                das {{ contatos.ilicitudes_horario }}. Para relatar condutas ilícitas, inclusive
+                de forma anônima. <a href="/canal-de-denuncias">Saiba mais</a>.
+              </p>
+            </div>
+          </div>
+
+          <div class="channel">
+            <span class="channel__icon">{{ ic.relogio() }}</span>
+            <div>
+              <h3>Horário de atendimento</h3>
+              <p>{{ contatos.horario }}.</p>
             </div>
           </div>
 

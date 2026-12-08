@@ -170,9 +170,9 @@ fontes/                 Material de trabalho (banners e imagens originais).
 | Rota | Página |
 |---|---|
 | `/` | Home |
-| `/a-copetro` | Quem somos, princípios, organização, conselheiros, estatuto |
+| `/a-copetro` | Quem somos, princípios, organização, conselhos e diretoria, estatuto, ferramentas de atendimento |
 | `/cooperativismo` | Cooperativismo |
-| `/emprestimo` | Opções e simulador |
+| `/emprestimo` | Modalidades e formulário de solicitação (sem simulador: a simulação é feita pela Copetro no FACWEB) |
 | `/conteudos`, `/conteudos/<slug>` | Listagem e artigos |
 | `/convenios` | Parceiros |
 | `/regulamentacoes` | Documentos em PDF |
@@ -201,15 +201,18 @@ fontes/                 Material de trabalho (banners e imagens originais).
 | Documentos (PDF) | `static/docs/` + `documentos.json` | Editar e reimplantar |
 | Páginas institucionais | `templates/*.html` | Editar e reimplantar |
 
-Identificação da cooperativa (rodapé, Política de Privacidade e JSON-LD; altere nos três):
+Telefones, horário, Ouvidoria, canal de ilicitudes e ponto de referência ficam centralizados em `CONTATOS` (`app.py`) e chegam aos templates como `contatos`. Os JSON-LD de `_base.html` e `onde-estamos.html`, a Política de Privacidade e a Declaração de Acessibilidade ainda repetem telefone e endereço: ao mudar um deles, confira esses arquivos também.
 
 | Campo | Valor |
 |---|---|
 | CNPJ | 26.758.433/0001-02 |
 | Sede | Av. Paraná, 485, Centro, Belo Horizonte, MG |
-| Telefone / e-mail | (31) 3201-4412 / faleconosco@copetro.org.br |
+| Telefone / WhatsApp / e-mail | (31) 3201-4412 / faleconosco@copetro.org.br |
+| Horário | Segunda a sexta, das 08h às 12h e das 13h às 17h |
 | Ouvidoria | 0800 042 0003 / ouvidoria@copetro.org.br |
-| Canal de Denúncias | (31) 3889-7155, 12h30 às 18h30, anônimo |
+| Canal de denúncia de ilicitudes | (31) 3889-7755, 12h30 às 18h30, anônimo (número e nome a confirmar: o manual Rev02 traz 3889-7155) |
+| Referência | Ao lado dos Correios da Avenida Paraná |
+| Estatuto | `static/docs/Estatuto-Social-Copetro-AGE-2024.pdf` (AGE de 14/03/2024, registro JUCEMG de 11/04/2025) |
 
 ---
 
@@ -225,7 +228,9 @@ Para ligar um formulário novo:
 
 O JS usa o `<label>` de cada campo como título, pula os vazios, valida obrigatórios, telefone, e-mail e consentimento LGPD, e abre `wa.me` com o texto pronto. Não há gravação em banco; para integrar um CRM, acrescente um `fetch` antes do `window.open` em `static/js/main.js`.
 
-- **Simulador em duas etapas:** a 1ª qualifica (nome, WhatsApp, e-mail, associado, vínculo, finalidade, valor, prazo, renda, horário, consentimento); a 2ª já vem com valor e prazo. Price com taxa **ilustrativa** de 1,49% a.m. (`data-rate` em `emprestimo.html`).
+- **Solicitação de empréstimo** (`/emprestimo#solicitar`): nome, WhatsApp, e-mail, associado, vínculo, modalidade, valor, prazo (opcional), horário e consentimento. Não pede renda e não simula: a Copetro faz a simulação no FACWEB com as taxas vigentes.
+- **Botão flutuante de WhatsApp** em todas as páginas (`.whats-flutuante` em `_base.html`) e botão "Falar no WhatsApp" logo após os formulários de empréstimo e Fale Conosco. Links montados com `whatsapp_link(mensagem)` (global Jinja em `app.py`).
+- Ícones SVG reutilizáveis em `templates/_icones.html`. Cada template que usar precisa de `{% import "_icones.html" as ic %}`.
 - Máscaras de telefone e CPF são só apresentação: não confie nelas em back-end.
 - O WhatsApp não gera protocolo. Se a Ouvidoria precisar de protocolo formal, ela exigirá back-end próprio.
 
@@ -277,7 +282,7 @@ Recurso externo novo é bloqueado pela CSP até ser liberado. É proposital; use
 
 | Ferramenta | Resultado |
 |---|---|
-| axe-core 4.13 (WCAG 2.0/2.1/2.2 A e AA + boas práticas) | **0 violações** em 46 varreduras (páginas × desktop/mobile × estados: banner, busca, acordeão, simulador etapa 2, menu mobile) |
+| axe-core 4.13 (WCAG 2.0/2.1/2.2 A e AA + boas práticas) | **0 violações** em 46 varreduras (páginas × desktop/mobile × estados: banner, busca, acordeão, simulador etapa 2, menu mobile). Após a revisão de dezembro (axe-core 4.14, com `prefers-reduced-motion` e sem o VLibras): **0 violações** em 20 varreduras das páginas alteradas |
 | Lighthouse 13.5 | Acessibilidade **100**, SEO **100**, Boas práticas 96 (resto é imagem do VLibras, de terceiro) |
 | Teclado e reflow (scripts próprios) | 42/42: ordem de foco, indicador visível, sem armadilha, Esc devolve foco, 320 px, zoom 200% e 400%, espaçamento de texto |
 
@@ -318,9 +323,9 @@ Poppins nos títulos, Inter no corpo.
 Dependem da Copetro:
 
 1. `SITE_URL`, senha do painel e `SECRET_KEY` de produção.
-2. **Cargos dos seis conselheiros** (`/a-copetro#conselheiros`).
+2. **Governança** (`/a-copetro#conselheiros`): conferir a grafia de "Martinho Olveira Linhares" e se os nomes levam acento (estão sem acento, como no documento da Copetro); enviar o texto sobre o processo de escolha da Diretoria Executiva (hoje resumido dos arts. 37 e 42 do estatuto).
 3. **Nome e e-mail do Encarregado (DPO)** (item da Política de Privacidade).
-4. **Taxa real do simulador** e confirmação das modalidades de empréstimo.
+4. **Nova tabela de taxas** (Normal, Imobiliário, Parcela única, Sazonal, Sazonal IRPF, Saúde): em espera; as modalidades atuais seguem no site.
 5. Tabela de tarifas.
 6. Demonstrações financeiras atuais (só há 2022).
 7. Revisão jurídica das políticas.
@@ -330,3 +335,8 @@ Dependem da Copetro:
 11. Enviar o sitemap ao Search Console e validar o JSON-LD.
 12. Teste em Safari/iOS e Android reais (só foi testado em Chromium emulado).
 13. Primeiro build Docker no EasyPanel.
+14. **Canal de ilicitudes:** confirmar número (3889-7755 ou 3889-7155) e nome. Mudar só em `CONTATOS` (`app.py`); o manual em PDF do canal ainda traz 3889-7155.
+15. Item "(31) 3201-4412, opção 2": em espera.
+16. Confirmar se o novo estatuto substitui o antigo (o arquivo antigo `EstatutoPDF.pdf` foi removido e pode ser recuperado pelo git).
+17. Imagens e direção da nova home (setor de petróleo); as fotos atuais são provisórias.
+18. Domínio na King Host: apontar só depois de tudo aprovado.

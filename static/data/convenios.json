@@ -1,0 +1,112 @@
+[
+ {
+  "grupo": "Saúde e bem-estar",
+  "parceiros": [
+   {
+    "nome": "NOB, Núcleo Odontológico Bandeirantes",
+    "servico": "Implantodontia, prótese e ortodontia",
+    "beneficio": "",
+    "endereco": "Av. Bandeirantes, 1.504, Mangabeiras, Belo Horizonte, MG",
+    "telefones": ["(31) 3223-9898"],
+    "site": "https://www.nobbrasil.com.br",
+    "site_rotulo": "nobbrasil.com.br"
+   },
+   {
+    "nome": "Ótica Rochester",
+    "servico": "Confecção de óculos, armações e lentes",
+    "beneficio": "Descontos especiais para associados",
+    "endereco": "Av. Afonso Pena, 942, Centro, Belo Horizonte, MG",
+    "telefones": ["(31) 3273-2428"],
+    "site": "",
+    "site_rotulo": ""
+   },
+   {
+    "nome": "Marisa Diniz Graça",
+    "servico": "Nutrição clínica",
+    "beneficio": "20% de desconto para associados",
+    "endereco": "Eldorado: Rua Casuarinas, 36, sala 403. Barreiro: Av. Visconde de Ibituruna, 214, sala 201",
+    "telefones": ["(31) 3391-6640", "(31) 3384-3130"],
+    "site": "",
+    "site_rotulo": ""
+   },
+   {
+    "nome": "Joel A. de Brito",
+    "servico": "Terapia holística e acupuntura",
+    "beneficio": "",
+    "endereco": "Rua dos Beneditinos, 160, Bandeirantes, Contagem, MG",
+    "telefones": ["(31) 3911-5664", "(31) 3361-2952"],
+    "site": "",
+    "site_rotulo": ""
+   },
+   {
+    "nome": "Farmácia Dornela",
+    "servico": "Medicamentos e perfumaria",
+    "beneficio": "",
+    "endereco": "Rua Xingu, 746, Riacho das Pedras, Contagem, MG",
+    "telefones": ["(31) 3351-3444"],
+    "site": "https://www.farmaciadornela.com.br",
+    "site_rotulo": "farmaciadornela.com.br"
+   }
+  ]
+ },
+ {
+  "grupo": "Educação",
+  "parceiros": [
+   {
+    "nome": "Colégio Dom Cabral",
+    "servico": "Ensino fundamental e médio",
+    "beneficio": "50% de desconto nas mensalidades",
+    "endereco": "Rua Aimorés, 1.583, Centro, Belo Horizonte, MG",
+    "telefones": ["(31) 3497-8969", "(31) 3222-6124", "(31) 3222-6331"],
+    "site": "",
+    "site_rotulo": ""
+   }
+  ]
+ },
+ {
+  "grupo": "Seguros e previdência",
+  "parceiros": [
+   {
+    "nome": "Corprev Seguradora",
+    "servico": "Seguros e previdência. Falar com Walter",
+    "beneficio": "",
+    "endereco": "Av. Assis Chateaubriand, 176, sala 101, Floresta, Belo Horizonte, MG",
+    "telefones": ["(31) 3273-9944"],
+    "site": "",
+    "site_rotulo": ""
+   },
+   {
+    "nome": "AG Minas Corretora de Seguros",
+    "servico": "Corretagem de seguros",
+    "beneficio": "",
+    "endereco": "Rua Juacema, 369, Bairro da Graça, Belo Horizonte, MG",
+    "telefones": ["(31) 3327-2838"],
+    "site": "",
+    "site_rotulo": ""
+   },
+   {
+    "nome": "Vida Seguradora S.A.",
+    "servico": "Seguros de vida. Falar com Hamilton",
+    "beneficio": "",
+    "endereco": "Rua Araújo Porto Alegre, 36, 3º andar, Rio de Janeiro, RJ",
+    "telefones": ["(31) 9116-1735"],
+    "site": "",
+    "site_rotulo": ""
+   }
+  ]
+ },
+ {
+  "grupo": "Comércio e serviços",
+  "parceiros": [
+   {
+    "nome": "DAC Comercial",
+    "servico": "Papelaria e material de escritório",
+    "beneficio": "",
+    "endereco": "Rua São Paulo, 925, lojas 11 e 12, Centro, Belo Horizonte, MG",
+    "telefones": ["(31) 3274-6262"],
+    "site": "",
+    "site_rotulo": ""
+   }
+  ]
+ }
+]

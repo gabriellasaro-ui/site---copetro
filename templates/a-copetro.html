@@ -1,4 +1,5 @@
 {% extends "_base.html" %}
+{% import "_icones.html" as ic %}
 {% set page = 'a-copetro' %}
 
 {% block title %}Quem somos: história, missão e organização | Copetro{% endblock %}
@@ -187,7 +188,7 @@
       </p>
     </div>
 
-    <div class="grid grid--2" data-reveal-stagger>
+    <div class="grid grid--3" data-reveal-stagger>
       <article class="card card--plain">
         <div class="card__icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -211,8 +212,9 @@
         </div>
         <h3>Conselho de Administração</h3>
         <p>
-          Seis membros eleitos para mandato de quatro anos, sendo cinco efetivos e um suplente.
-          Define as diretrizes de atuação e acompanha os resultados.
+          Três membros efetivos, entre eles um presidente e um vice-presidente, eleitos em
+          Assembleia Geral para mandato de quatro anos, com renovação de pelo menos um
+          conselheiro. Planeja, define normas e taxas e acompanha os resultados.
         </p>
       </article>
 
@@ -224,8 +226,9 @@
         </div>
         <h3>Conselho Fiscal</h3>
         <p>
-          Seis membros, três efetivos e três suplentes, com mandato de um ano. Fiscaliza as
-          atividades da cooperativa, examinando livros e documentos.
+          Três membros efetivos e um suplente, eleitos em Assembleia Geral, com mandato de até
+          dois anos. Fiscaliza os negócios e as atividades da cooperativa, examinando livros,
+          documentos e empréstimos concedidos.
         </p>
       </article>
 
@@ -237,9 +240,36 @@
         </div>
         <h3>Diretoria Executiva</h3>
         <p>
-          Formada por Diretor Presidente, Diretor Administrativo e Diretor Financeiro, escolhidos
-          entre os conselheiros. Executa as decisões do Conselho com apoio das assessorias e
-          departamentos.
+          Diretor Presidente, Diretor Administrativo e Diretor Tesoureiro, eleitos pelo Conselho
+          de Administração logo após a eleição do Conselho, com o mesmo mandato. Quem ocupa a
+          Diretoria não pode acumular cargo no Conselho. Representa a cooperativa e conduz a
+          gestão do dia a dia.
+        </p>
+      </article>
+
+      <article class="card card--plain">
+        <div class="card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="13" rx="2.5"/><path d="M2 10.5h20"/><path d="M6 15h4"/>
+          </svg>
+        </div>
+        <h3>Comissão de Crédito</h3>
+        <p>
+          Formada por associados escolhidos pelo Conselho de Administração para estudar as
+          propostas de empréstimo. A decisão final é do Conselho.
+        </p>
+      </article>
+
+      <article class="card card--plain">
+        <div class="card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.8 20 6v6c0 5-3.4 8.4-8 9.2-4.6-.8-8-4.2-8-9.2V6z"/><path d="m8.8 12 2.3 2.3 4.4-4.4"/>
+          </svg>
+        </div>
+        <h3>Compliance</h3>
+        <p>
+          Acompanha o cumprimento das leis, das normas do Banco Central e das políticas internas
+          da cooperativa.
         </p>
       </article>
     </div>
@@ -255,52 +285,70 @@
   </div>
 </section>
 
-<!-- Conselheiros -->
+<!-- Conselheiros e gestão: nomes conforme PENDENCIAS_3 (reunião de 26/11) -->
 <section class="section" id="conselheiros">
   <div class="container">
     <div class="section-head" data-reveal>
-      <span class="eyebrow">Conselheiros</span>
+      <span class="eyebrow">Gestão</span>
       <h2>Quem representa os associados</h2>
       <p>
-        Os conselheiros são eleitos pelos próprios associados, em assembleia, conforme o
-        Regulamento Eleitoral.
+        Os membros dos Conselhos de Administração e Fiscal são eleitos pelos associados em
+        Assembleia Geral, conforme o Regulamento Eleitoral. A Diretoria Executiva é eleita pelo
+        Conselho de Administração.
       </p>
     </div>
 
-    <ul class="people" data-reveal-stagger>
-        <li>
-          <span class="people__initials" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.7-3.8 3.8-6 7.5-6s6.8 2.2 7.5 6"/></svg></span>
-          <span class="people__name">Eustaquio Tadeu Noronha</span>
-        </li>
-        <li>
-          <span class="people__initials" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.7-3.8 3.8-6 7.5-6s6.8 2.2 7.5 6"/></svg></span>
-          <span class="people__name">Ignacia Luiza Costa Pinto de Pádua</span>
-        </li>
-        <li>
-          <span class="people__initials" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.7-3.8 3.8-6 7.5-6s6.8 2.2 7.5 6"/></svg></span>
-          <span class="people__name">Marcio Gonzaga Lelis</span>
-        </li>
-        <li>
-          <span class="people__initials" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.7-3.8 3.8-6 7.5-6s6.8 2.2 7.5 6"/></svg></span>
-          <span class="people__name">Milton Igino de Oliveira</span>
-        </li>
-        <li>
-          <span class="people__initials" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.7-3.8 3.8-6 7.5-6s6.8 2.2 7.5 6"/></svg></span>
-          <span class="people__name">Nicolino Milanez</span>
-        </li>
-        <li>
-          <span class="people__initials" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.7-3.8 3.8-6 7.5-6s6.8 2.2 7.5 6"/></svg></span>
-          <span class="people__name">Vania Lúcia da Rocha</span>
-        </li>
-    </ul>
+    {% set orgaos = [
+      ("Conselho de Administração", [
+        ("Milton Igino de Oliveira", ""),
+        ("Eustaquio Tadeu Noronha", ""),
+        ("Ignacia Luiza Costa Pinto de Padua", ""),
+      ]),
+      ("Diretoria Executiva", [
+        ("Vania Lucia da Rocha", "Presidente"),
+        ("Selma de Fatima Pereira", ""),
+        ("Fabricio Vieira Lopes", ""),
+      ]),
+      ("Conselho Fiscal", [
+        ("Orlando Carlos", ""),
+        ("Maria Cota dos Santos Oliveira", ""),
+        ("Martinho Olveira Linhares", ""),
+      ]),
+      ("Compliance", [
+        ("Maria Edna Vieira", ""),
+      ]),
+      ("Comissão de Crédito", [
+        ("Nicolino Milanez", ""),
+        ("Eduardo Gomes Barreto", ""),
+      ]),
+    ] %}
+    {# Nomes exatamente como no PENDENCIAS_3 (sem acentos). CONFERIR com a Copetro: grafia "Olveira" e acentos. #}
+
+    <div class="orgaos" data-reveal-stagger>
+      {% for orgao, pessoas in orgaos %}
+      <div class="orgao">
+        <h3 class="orgao__titulo">{{ orgao }}</h3>
+        <ul class="people people--orgao">
+          {% for nome, cargo in pessoas %}
+          <li>
+            <span class="people__initials" aria-hidden="true">{{ ic.pessoa(20) }}</span>
+            <span>
+              <span class="people__name">{{ nome }}</span>
+              {% if cargo %}<span class="people__cargo">{{ cargo }}</span>{% endif %}
+            </span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
 
     <p class="form-note" data-reveal style="margin-top:1.6rem;">
-      A distribuição entre Conselho de Administração e Conselho Fiscal e os cargos da Diretoria
-      Executiva serão publicados nesta página. Consulte o
+      As regras de composição e eleição estão no
+      <a href="{{ url_for('static', filename='docs/Estatuto-Social-Copetro-AGE-2024.pdf') }}"
+         target="_blank" rel="noopener">Estatuto Social</a> e no
       <a href="{{ url_for('static', filename='docs/REGULAMENTOELEITORALRev01.pdf') }}"
-         target="_blank" rel="noopener">Regulamento Eleitoral</a> e o
-      <a href="{{ url_for('static', filename='docs/EstatutoPDF.pdf') }}"
-         target="_blank" rel="noopener">Estatuto Social</a> para as regras de composição.
+         target="_blank" rel="noopener">Regulamento Eleitoral</a>.
     </p>
   </div>
 </section>
@@ -329,8 +377,9 @@
             <div>
               <h3>Estatuto Social</h3>
               <p>
-                Documento com as normas que regem a Copetro.
-                <a href="{{ url_for('static', filename='docs/EstatutoPDF.pdf') }}"
+                Revisão aprovada em Assembleia Geral Extraordinária de 14 de março de 2024 e
+                registrada na Junta Comercial do Estado de Minas Gerais em 11 de abril de 2025.
+                <a href="{{ url_for('static', filename='docs/Estatuto-Social-Copetro-AGE-2024.pdf') }}"
                    target="_blank" rel="noopener">Abrir o Estatuto em PDF</a>.
               </p>
             </div>
@@ -354,8 +403,36 @@
   </div>
 </section>
 
+<!-- Ferramentas de atendimento -->
+<section class="section" id="atendimento">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Atendimento</span>
+      <h2>Ferramentas de atendimento</h2>
+      <p>{{ contatos.horario }}.</p>
+    </div>
+
+    <div class="grid grid--2 canais" data-reveal-stagger>
+      <article class="canal canal--destaque">
+        <span class="canal__icone">{{ ic.whatsapp(28) }}</span>
+        <h3>WhatsApp</h3>
+        <p><strong>{{ contatos.whatsapp }}</strong><br>
+           Tire dúvidas, peça informações e solicite atendimento pelo celular.</p>
+        <a class="btn btn--light" href="{{ whatsapp_link() }}" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+      </article>
+
+      <article class="canal">
+        <span class="canal__icone">{{ ic.celular(28) }}</span>
+        <h3>Aplicativo Copetro <span class="selo-breve">Em breve</span></h3>
+        <p>O aplicativo está em fase de integração para chegar à App Store e ao Google Play.</p>
+        <span class="btn btn--outline is-disabled" aria-disabled="true">Em breve</span>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- Regulamentações -->
-<section class="section" id="regulamentacoes">
+<section class="section section--cream" id="regulamentacoes">
   <div class="container">
     <div class="section-head" data-reveal>
       <span class="eyebrow">Regulamentações</span>
@@ -404,7 +481,7 @@
 </section>
 
 <!-- CTA final -->
-<section class="section section--tight cta-band">
+<section class="section section--tight cta-band cta-band--branco">
   <div class="container cta-band__inner" data-reveal>
     <div>
       <h2>Quer fazer parte da Copetro?</h2>

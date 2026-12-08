@@ -1,8 +1,9 @@
 {% extends "_base.html" %}
+{% import "_icones.html" as ic %}
 {% set page = 'onde-estamos' %}
 
 {% block title %}Onde estamos: endereço e como chegar | Copetro{% endblock %}
-{% block description %}Sede da Copetro na Avenida Paraná, 485, 5º andar, Centro, Belo Horizonte, MG. Veja como chegar, o horário de atendimento e os canais de contato.{% endblock %}
+{% block description %}Sede da Copetro na Av. Paraná, 485, 5º andar, Centro de Belo Horizonte, ao lado dos Correios. Atendimento de segunda a sexta, das 08h às 12h e das 13h às 17h.{% endblock %}
 
 {% block schema %}
 <script type="application/ld+json">
@@ -34,7 +35,15 @@
     "postalCode": "30120-020",
     "addressCountry": "BR"
   },
-  "areaServed": { "@type": "State", "name": "Minas Gerais" }
+  "areaServed": { "@type": "State", "name": "Minas Gerais" },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00", "closes": "12:00" },
+    { "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "13:00", "closes": "17:00" }
+  ]
 }
 </script>
 {% endblock %}
@@ -47,7 +56,7 @@
       <span class="hero__kicker">Atendimento presencial</span>
       <h1>Onde estamos</h1>
       <p class="lead">
-        A sede da Copetro fica no Centro de Belo Horizonte, a poucos passos da Praça Sete.
+        A sede da Copetro fica no Centro de Belo Horizonte, ao lado dos Correios da Avenida Paraná.
       </p>
     </div>
   </div>
@@ -60,7 +69,8 @@
         <span class="eyebrow">Sede</span>
         <h2>Avenida Paraná, 485</h2>
         <p class="lead" style="margin-top:1rem;">
-          5º andar, Centro, Belo Horizonte, MG<br>CEP 30120-020
+          5º andar, Centro, Belo Horizonte, MG<br>CEP 30120-020<br>
+          Ao lado dos Correios da Avenida Paraná
         </p>
 
         <div style="margin-top:2rem;">
@@ -72,8 +82,7 @@
             </span>
             <div>
               <h3>Horário de atendimento</h3>
-              <p>Segunda a sexta, em horário comercial.<br>
-                 <em>Confirme os horários vigentes pelo telefone antes de se deslocar.</em></p>
+              <p>{{ contatos.horario }}.</p>
             </div>
           </div>
 
@@ -110,7 +119,15 @@
             </span>
             <div>
               <h3>Ouvidoria</h3>
-              <p><a href="tel:08000420003">0800 042 0003</a> · <a href="/ouvidoria">saiba mais</a></p>
+              <p><a href="tel:{{ contatos.ouvidoria_link }}">{{ contatos.ouvidoria }}</a> · <a href="/ouvidoria">saiba mais</a></p>
+            </div>
+          </div>
+
+          <div class="channel">
+            <span class="channel__icon">{{ ic.escudo() }}</span>
+            <div>
+              <h3>{{ contatos.ilicitudes_nome }}</h3>
+              <p><a href="tel:{{ contatos.ilicitudes_link }}">{{ contatos.ilicitudes }}</a> · {{ contatos.ilicitudes_horario }} · <a href="/canal-de-denuncias">saiba mais</a></p>
             </div>
           </div>
         </div>
@@ -136,7 +153,7 @@
             </span>
             <span class="mapa__texto">
               <strong>Avenida Paraná, 485</strong>
-              <span>5º andar, Centro, Belo Horizonte, MG</span>
+              <span>5º andar, Centro, ao lado dos Correios</span>
             </span>
             <a class="btn btn--primary"
                href="https://www.google.com/maps/dir/?api=1&amp;destination=Avenida+Paran%C3%A1%2C+485+-+Centro%2C+Belo+Horizonte+-+MG%2C+30120-020"
@@ -199,8 +216,7 @@
         </div>
         <h3>Ponto de referência</h3>
         <p>
-          A Avenida Paraná cruza a Avenida Afonso Pena nas proximidades da Praça Sete de
-          Setembro.
+          A sede fica ao lado dos Correios da Avenida Paraná, no Centro de Belo Horizonte.
         </p>
       </article>
     </div>

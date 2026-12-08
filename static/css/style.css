@@ -277,10 +277,8 @@ p:last-child { margin-bottom: 0; }
 
 .header__cta { flex-shrink: 0; }
 /* sobre o verde escuro do header, o verde primario some: usa o lime */
-.header .btn--primary,
-.nav__cta-mobile .btn--primary { background: var(--lime-400); color: var(--green-900); }
-.header .btn--primary:hover,
-.nav__cta-mobile .btn--primary:hover { background: var(--lime-300); color: var(--green-900); }
+.header .btn--primary { background: var(--lime-400); color: var(--green-900); }
+.header .btn--primary:hover { background: var(--lime-300); color: var(--green-900); }
 .nav-toggle {
   display: none;
   margin-left: auto;
@@ -291,7 +289,6 @@ p:last-child { margin-bottom: 0; }
   cursor: pointer;
   color: #fff;
 }
-.nav__cta-mobile { display: none; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -589,7 +586,7 @@ p:last-child { margin-bottom: 0; }
 .accordion__panel { display: none; padding: 0 0 24px; max-width: 760px; color: var(--muted); }
 .accordion__panel.is-open { display: block; }
 
-/* ---------- Simulador ---------- */
+/* ---------- Cartão de formulário (.simulator: nome antigo, usado em várias páginas) ---------- */
 .simulator {
   background: #fff;
   border: 1px solid var(--line);
@@ -597,63 +594,6 @@ p:last-child { margin-bottom: 0; }
   padding: clamp(26px, 3.5vw, 40px);
   box-shadow: var(--shadow);
 }
-.field { margin-bottom: 22px; }
-.field__label {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: .93rem;
-  color: var(--ink);
-  margin-bottom: .6rem;
-}
-.field__value { color: var(--green-700); font-size: 1.05rem; }
-.field input[type="range"] {
-  width: 100%;
-  -webkit-appearance: none;
-  appearance: none;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--line);
-  outline-offset: 6px;
-}
-.field input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 24px; height: 24px;
-  border-radius: 50%;
-  background: var(--green-600);
-  border: 3px solid #fff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
-  cursor: pointer;
-}
-.field input[type="range"]::-moz-range-thumb {
-  width: 20px; height: 20px;
-  border-radius: 50%;
-  background: var(--green-600);
-  border: 3px solid #fff;
-  cursor: pointer;
-}
-.field__hint { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); margin-top: .4rem; }
-
-.sim-result {
-  background: var(--green-050);
-  border-radius: var(--radius);
-  padding: 22px 24px;
-  margin-top: 26px;
-}
-.sim-result__label { font-size: .88rem; color: var(--green-800); font-weight: 600; font-family: var(--font-display); }
-.sim-result__value {
-  font-family: var(--font-display);
-  font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.4rem);
-  font-weight: 700;
-  color: var(--green-800);
-  line-height: 1.1;
-  margin-top: .25rem;
-}
-.sim-result__note { font-size: .82rem; color: var(--muted); margin-top: .7rem; }
-
 /* ---------- Formulario ---------- */
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .form-field { display: flex; flex-direction: column; gap: .45rem; }
@@ -1021,7 +961,6 @@ html.js [data-reveal-stagger].is-visible > *:nth-child(7) { transition-delay: .4
 
 @media (max-width: 63.99em) {
   .nav-toggle { display: block; }
-  .header__cta { display: none; }
   .nav {
     /* ancorado no proprio header: acompanha a barra de utilidades acima dele
        em vez de assumir uma distancia fixa do topo da janela */
@@ -1056,8 +995,6 @@ html.js [data-reveal-stagger].is-visible > *:nth-child(7) { transition-delay: .4
   }
   .nav__sub a { color: rgba(255, 255, 255, .8); }
   .nav__sub a:hover { background: rgba(255, 255, 255, .12); color: #fff; }
-  .nav__cta-mobile { display: block; margin-top: 16px; }
-  .nav__cta-mobile .btn { width: 100%; }
 }
 
 @media (max-width: 56.25em) {
@@ -1963,7 +1900,7 @@ img { height: auto; }
 }
 
 /* ==========================================================================
-   Captação do simulador
+   Formulários: consentimento LGPD
    ========================================================================== */
 /* (o bloco .lead do formulario antigo foi removido: colidia com a classe .lead de texto) */
 .lead__consent {
@@ -2148,38 +2085,6 @@ img { height: auto; }
   .mapa__cartao .btn { grid-column: 1 / -1; width: 100%; }
 }
 
-/* ---------- Etapas do simulador ---------- */
-.etapas {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 1.4rem;
-  font-family: var(--font-display);
-  font-size: .78rem;
-  font-weight: 600;
-}
-.etapas__item {
-  flex: 1;
-  padding: 8px 10px;
-  border-radius: 999px;
-  text-align: center;
-  background: var(--cream);
-  color: var(--muted);
-  border: 1px solid var(--line);
-}
-.etapas__item.is-ativo { background: var(--green-btn); color: #fff; border-color: var(--green-btn); }
-.etapas__item.is-feito { background: var(--green-050); color: var(--green-800); border-color: var(--green-050); }
-
-.sim-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.sim-topo h3 { font-size: 1.15rem; }
-.sim-voltar {
-  display: inline-flex; align-items: center; gap: .3rem;
-  background: none; border: 0; cursor: pointer;
-  font-family: var(--font-display); font-size: .86rem; font-weight: 600;
-  color: var(--green-700); padding: 6px 2px;
-}
-.sim-voltar:hover { color: var(--green-800); text-decoration: underline; }
-.sim-voltar svg { width: 15px; height: 15px; }
-
 /* ---------- Seção de endereço ---------- */
 .endereco {
   display: grid;
@@ -2333,3 +2238,363 @@ p a:not(.btn):not(.link-arrow):not(.news-card):hover,
 .carrossel__ponto.is-ativo { width: 24px; background: none; }
 .carrossel__ponto.is-ativo::before { width: 22px; background: var(--green-btn); }
 .carrossel__pontos { gap: 0; }
+
+
+/* ==========================================================================
+   Revisão de dezembro: home no modelo Cresol, contatos e canais digitais
+   ========================================================================== */
+
+/* ---------- Barra de utilidades: telefone e WhatsApp lado a lado ---------- */
+.topbar__contatos { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 20px; }
+@media (max-width: 47.5em) {
+  .topbar__contatos { gap: 4px 14px; flex-wrap: nowrap; }
+}
+
+/* ---------- Área do Associado fixa no canto superior direito ---------- */
+.header__acesso { gap: .45rem; }
+.header__acesso svg { flex-shrink: 0; }
+.header__breve {
+  font-family: var(--font-display);
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  line-height: 1;
+  background: var(--green-900);
+  color: var(--lime-300);
+  padding: 4px 7px;
+  border-radius: 999px;
+}
+/* sem destino: no hover continua lima, nao vira verde */
+.header .btn--primary.is-disabled:hover { background: var(--lime-400); color: var(--green-900); }
+.header .btn { width: auto; }
+@media (max-width: 63.99em) {
+  .header__inner { gap: 12px; }
+  .header__cta { order: 2; margin-left: auto; }
+  .nav-toggle { order: 3; margin-left: 0; }
+}
+@media (max-width: 30em) {
+  .header__acesso-extra, .header__breve { display: none; }
+  .header__acesso { padding: 10px 14px; }
+  .logo--lockup img { height: 38px; }
+}
+
+/* ---------- WhatsApp flutuante ---------- */
+.whats-flutuante {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 55;              /* acima do VLibras (50), abaixo do banner de cookies (90) */
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: 12px;
+  border-radius: 999px;
+  background: var(--green-btn);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: .95rem;
+  box-shadow: 0 10px 26px rgba(3, 26, 12, .32);
+  transition: transform .18s ease, background-color .18s ease;
+}
+.whats-flutuante:hover { background: var(--green-700); color: #fff; text-decoration: none; transform: translateY(-2px); }
+.whats-flutuante svg { width: 28px; height: 28px; flex-shrink: 0; }
+.whats-flutuante__texto { padding-right: .45rem; }
+body.menu-aberto .whats-flutuante { display: none; }
+@media (max-width: 47.5em) {
+  .whats-flutuante { right: 14px; bottom: 14px; padding: 14px; }
+  .whats-flutuante__texto { display: none; }
+}
+
+/* ---------- WhatsApp logo depois do formulário ---------- */
+.whats-pos-form {
+  margin-top: 18px;
+  padding: 18px 22px 20px;
+  border-radius: var(--radius-lg);
+  background: #fff;
+  border: 1px dashed var(--green-500);
+  display: grid;
+  gap: 10px;
+  text-align: center;
+}
+.whats-pos-form p { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: .95rem; color: var(--ink); }
+.whats-pos-form--dentro {
+  margin-top: 22px;
+  padding: 20px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+.btn--whats { background: #fff; color: var(--green-800); border-color: var(--green-600); }
+.btn--whats:hover { background: var(--green-050); color: var(--green-900); }
+.btn--whats svg { color: var(--green-600); flex-shrink: 0; }
+
+/* ---------- Selo "em breve" ---------- */
+.selo-breve {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  background: #fff3b8;
+  color: #5c4a00;          /* 8:1 sobre o amarelo */
+  padding: 4px 10px;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+/* ---------- Home: hero ---------- */
+.hero--home h1 { font-size: clamp(2rem, 1.25rem + 2.5vw, 3.05rem); }
+@media (min-width: 64em) {
+  .hero--home .hero__inner { padding-bottom: 64px; }   /* espaço para o painel de atalhos */
+}
+/* no celular o texto da home é mais longo que o do banner original: reserva a
+   parte de cima da foto (as pessoas) e deixa o hero crescer para baixo */
+@media (max-width: 47.5em) {
+  .hero--home {
+    aspect-ratio: auto;
+    min-height: calc(100vw * 1672 / 940);
+    padding-top: 64vw;
+  }
+  .hero--home .hero__inner { padding-bottom: 44px; }
+  .hero--home h1 { font-size: 1.95rem; }
+  .hero--home .hero__bg::after {
+    background: linear-gradient(180deg,
+                rgba(7, 44, 21, 0) 18%,
+                rgba(7, 44, 21, .55) 28%,
+                rgba(7, 44, 21, .9) 38%);
+  }
+}
+
+/* ---------- Home: "O que você procura?" (6 atalhos, 2 linhas de 3) ---------- */
+.atalhos { position: relative; z-index: 3; }
+.atalhos__painel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 44px rgba(3, 26, 12, .14);
+  padding: clamp(22px, 3vw, 34px);
+  margin-top: 24px;
+}
+@media (min-width: 64em) {
+  .atalhos__painel { margin-top: -76px; }   /* sobe sobre a base do hero */
+}
+.atalhos__titulo { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.55rem); margin-bottom: 1.2rem; }
+.atalhos__grade { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.atalho {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--body);
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease, background-color .18s ease;
+}
+.atalho::after { content: "\2192"; color: var(--green-700); font-weight: 600; transition: transform .18s ease; }
+.atalho:hover {
+  text-decoration: none;
+  border-color: var(--green-500);
+  background: var(--green-050);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+.atalho:hover::after { transform: translateX(3px); }
+.atalho__icone {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(140deg, var(--green-600), var(--green-800));
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 14px rgba(0, 122, 54, .22);
+}
+.atalho__icone svg { width: 24px; height: 24px; }
+.atalho__texto { display: grid; gap: 2px; }
+.atalho__texto strong { font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; line-height: 1.3; color: var(--ink); }
+.atalho__texto span { font-size: .88rem; line-height: 1.4; color: var(--muted); }
+@media (max-width: 56.25em) { .atalhos__grade { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 35em)    { .atalhos__grade { grid-template-columns: 1fr; } }
+
+/* ---------- Home: quem pode se associar ---------- */
+.split--quem { align-items: center; }
+.area-acao {
+  margin-top: 1.8rem;
+  padding: 20px 22px;
+  background: var(--cream);
+  border-left: 4px solid var(--green-600);
+  border-radius: var(--radius);
+}
+.area-acao__titulo { font-family: var(--font-display); font-weight: 600; font-size: .98rem; color: var(--ink); margin-bottom: .7rem; }
+.area-acao__lista { list-style: none; display: grid; gap: .45rem; margin-bottom: .9rem; }
+.area-acao__lista li { position: relative; padding-left: 20px; font-size: .95rem; color: var(--body); }
+.area-acao__lista li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: .6em;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--green-600);
+}
+.btn svg { flex-shrink: 0; }
+
+/* ---------- Home: cartões de serviço com foto ---------- */
+.servico {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  color: var(--body);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.servico:hover {
+  text-decoration: none;
+  border-color: var(--green-500);
+  box-shadow: 0 18px 38px rgba(16, 40, 24, .13);
+  transform: translateY(-3px);
+}
+.servico__foto { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--green-050); }
+.servico__foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.servico:hover .servico__foto img { transform: scale(1.05); }
+.servico__corpo { display: flex; flex-direction: column; gap: .5rem; flex: 1; padding: 22px 22px 24px; }
+.servico__titulo { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--ink); }
+.servico__texto { font-size: .95rem; line-height: 1.6; color: var(--muted); }
+.servico .link-arrow { margin-top: auto; padding-top: .6rem; }
+
+/* ---------- Canais digitais (home, A Copetro) ---------- */
+.canal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .7rem;
+  height: 100%;
+  padding: 30px 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.canal h3 { font-size: 1.2rem; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
+.canal p { color: var(--muted); font-size: .97rem; }
+.canal .btn { margin-top: auto; align-self: stretch; }
+.canal__icone {
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  background: var(--green-050);
+  color: var(--green-700);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: .3rem;
+}
+.canal--destaque {
+  background: linear-gradient(140deg, var(--green-900), var(--green-700));
+  border-color: transparent;
+  box-shadow: 0 18px 38px rgba(0, 90, 40, .25);
+}
+.canal--destaque h3 { color: #fff; }
+.canal--destaque p { color: rgba(255, 255, 255, .88); }
+.canal--destaque p strong { color: #fff; }
+.canal--destaque .canal__icone { background: rgba(255, 255, 255, .14); color: #fff; }
+.channel h3 .selo-breve { margin-left: 6px; }
+
+/* ---------- Home: ajuda e localização ---------- */
+.ajuda {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+.local {
+  position: relative;
+  padding: clamp(28px, 3.5vw, 40px);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(150deg, var(--green-900), var(--green-800));
+  color: rgba(255, 255, 255, .86);
+  box-shadow: 0 18px 44px rgba(3, 26, 12, .2);
+}
+.local__pino {
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  background: var(--lime-400);
+  color: var(--green-900);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1rem;
+}
+.local__titulo { color: #fff; font-size: clamp(1.4rem, 1.2rem + .8vw, 1.8rem); margin-bottom: .8rem; }
+.local__endereco { font-style: normal; line-height: 1.65; color: rgba(255, 255, 255, .88); }
+.local__endereco span { color: var(--lime-300); font-weight: 500; }
+.local__lista {
+  list-style: none;
+  display: grid;
+  gap: .8rem;
+  margin: 1.4rem 0 1.8rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(255, 255, 255, .16);
+  font-size: .94rem;
+}
+.local__lista li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: start; }
+.local__lista svg { color: var(--lime-300); margin-top: .2rem; }
+.local__lista a { color: #fff; text-decoration: underline; text-underline-offset: .18em; }
+@media (max-width: 56.25em) { .ajuda { grid-template-columns: 1fr; } }
+
+/* ---------- A Copetro: nomes agrupados por órgão ---------- */
+.orgaos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+.orgao { grid-column: span 2; background: var(--cream); border-radius: var(--radius-lg); padding: 24px 22px 26px; }
+.orgao:nth-child(n+4) { grid-column: span 3; }
+.orgao:nth-child(n+4) .people--orgao { grid-template-columns: 1fr 1fr; }
+.orgao__titulo { display: flex; align-items: center; gap: 10px; font-size: 1.06rem; margin-bottom: 1rem; }
+.orgao__titulo::before {
+  content: "";
+  flex-shrink: 0;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--green-600);
+}
+.people--orgao { grid-template-columns: 1fr; gap: 10px; }
+.people__cargo {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--green-text);
+}
+@media (max-width: 64em) {
+  .orgaos { grid-template-columns: 1fr 1fr; }
+  .orgao, .orgao:nth-child(n+4) { grid-column: auto; }
+  .orgao:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 47.5em) {
+  .orgaos { grid-template-columns: 1fr; }
+  .orgao:nth-child(n+4) .people--orgao { grid-template-columns: 1fr; }
+}
+
+/* ---------- CTA final em fundo branco (quando a seção anterior é creme) ---------- */
+.cta-band--branco { background: #fff; border-top: 1px solid var(--line); }
+
+/* ---------- Rodapé: contatos agrupados por canal ---------- */
+.footer__contatos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px 40px;
+  padding: 36px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+}
+.footer__contato .footer__title { margin-bottom: .7rem; }
+.footer__contato p { margin: 0; font-size: .93rem; line-height: 1.7; color: rgba(255, 255, 255, .72); }
+.footer__contato a { color: rgba(255, 255, 255, .86); }
+.footer__contato a:hover { color: #fff; }
+.footer__contato p.footer__horario { margin-top: .5rem; font-size: .86rem; color: rgba(255, 255, 255, .62); }
+.footer__contato .footer__address { margin-top: 0; }
+@media (max-width: 64em) { .footer__contatos { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 47.5em) {
+  .footer__contatos { grid-template-columns: 1fr; }
+  .footer { padding-bottom: 96px; }   /* o WhatsApp flutuante não cobre o rodapé */
+}

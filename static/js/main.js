@@ -202,180 +202,6 @@
     }
   }
 
-  /* ---------- Simulador de emprestimo em duas etapas ----------
-     Etapa 1 qualifica o interessado, etapa 2 mostra a simulacao ja com os
-     valores que ele pediu. O envio so acontece no clique, abrindo o WhatsApp
-     com a mensagem pronta: nada sai do navegador sozinho. */
-  var sim = document.querySelector("[data-simulator]");
-
-  if (sim) {
-    var amount = sim.querySelector("[data-sim-amount]");
-    var months = sim.querySelector("[data-sim-months]");
-    var amountOut = sim.querySelector("[data-sim-amount-out]");
-    var monthsOut = sim.querySelector("[data-sim-months-out]");
-    var installmentOut = sim.querySelector("[data-sim-installment]");
-    var totalOut = sim.querySelector("[data-sim-total]");
-
-    // Taxa apenas ilustrativa: substituir pela taxa vigente da Copetro.
-    var monthlyRate = parseFloat(sim.getAttribute("data-rate")) || 0.0149;
-    var numero = (sim.getAttribute("data-whatsapp") || "").replace(/\D/g, "");
-
-    var brl = new Intl.NumberFormat("pt-BR", {
-      style: "currency",
-      currency: "BRL",
-      maximumFractionDigits: 2
-    });
-
-    function paintRange(input) {
-      var min = Number(input.min), max = Number(input.max);
-      var pct = ((Number(input.value) - min) / (max - min)) * 100;
-      input.style.background =
-        "linear-gradient(90deg, var(--green-600) " + pct + "%, var(--line) " + pct + "%)";
-    }
-
-    function update() {
-      var principal = Number(amount.value);
-      var n = Number(months.value);
-
-      // Price (parcelas fixas): PMT = PV * i / (1 - (1 + i)^-n)
-      var installment = monthlyRate === 0
-        ? principal / n
-        : (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -n));
-
-      amountOut.textContent = brl.format(principal);
-      monthsOut.textContent = n + "x";
-      installmentOut.textContent = brl.format(installment);
-      if (totalOut) totalOut.textContent = brl.format(installment * n);
-
-      paintRange(amount);
-      paintRange(months);
-    }
-
-    amount.addEventListener("input", update);
-    months.addEventListener("input", update);
-    update();
-
-    /* ----- navegacao entre as etapas ----- */
-    var etapa1 = sim.querySelector('[data-etapa="1"]');
-    var etapa2 = sim.querySelector('[data-etapa="2"]');
-    var voltar = sim.querySelector("[data-etapa-voltar]");
-    var leadForm = sim.querySelector("[data-lead-form]");
-    var leadStatus = sim.querySelector("[data-lead-status]");
-    var envioStatus = sim.querySelector("[data-envio-status]");
-    var ola = sim.querySelector("[data-sim-ola]");
-
-    function campo(id) { return sim.querySelector("#" + id); }
-
-    function mostrar(n) {
-      if (!etapa1 || !etapa2) return;
-      etapa1.hidden = n !== 1;
-      etapa2.hidden = n !== 2;
-      var topo = sim.getBoundingClientRect().top + window.scrollY - 110;
-      window.scrollTo({ top: topo, behavior: reduceMotion ? "auto" : "smooth" });
-    }
-
-    if (voltar) voltar.addEventListener("click", function () { mostrar(1); });
-
-    function erro(campoEl, msg) {
-      if (leadStatus) {
-        leadStatus.textContent = msg;
-        leadStatus.style.color = "#b23c17";
-      }
-      if (campoEl) campoEl.focus();
-      return false;
-    }
-
-    function validar() {
-      var nome = campo("lead-nome"), tel = campo("lead-tel");
-      var assoc = campo("lead-assoc"), fim = campo("lead-fim");
-      var valor = campo("lead-valor"), ok = campo("lead-ok");
-
-      if (!nome.value.trim()) return erro(nome, "Informe o seu nome completo.");
-      if (digitos(tel.value).length < 10)
-        return erro(tel, "Informe um telefone com DDD.");
-      if (!assoc.value) return erro(assoc, "Diga se você já é associado.");
-      if (!fim.value) return erro(fim, "Escolha a finalidade do crédito.");
-
-      var v = Number(valor.value);
-      if (!v) return erro(valor, "Informe o valor desejado.");
-      if (v < 1000 || v > 60000)
-        return erro(valor, "O valor deve ficar entre R$ 1.000 e R$ 60.000.");
-
-      if (!ok.checked) return erro(ok, "É preciso autorizar o contato para seguir.");
-      return true;
-    }
-
-    if (leadForm) {
-      leadForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        if (!validar()) return;
-
-        if (leadStatus) { leadStatus.textContent = ""; leadStatus.style.color = ""; }
-
-        // leva para a simulacao o que a pessoa pediu
-        amount.value = Math.min(60000, Math.max(1000,
-          Math.round(Number(campo("lead-valor").value) / 500) * 500));
-        months.value = campo("lead-prazo").value;
-        update();
-
-        if (ola) {
-          var primeiro = campo("lead-nome").value.trim().split(" ")[0];
-          ola.textContent = primeiro
-            ? primeiro + ", ajuste o valor e o prazo se quiser. Quando estiver bom, envie para a Copetro."
-            : "Ajuste o valor e o prazo se quiser. Quando estiver bom, envie para a Copetro.";
-        }
-        mostrar(2);
-      });
-    }
-
-    /* ----- envio pelo WhatsApp ----- */
-    var enviar = sim.querySelector("[data-enviar-whats]");
-    if (enviar) {
-      enviar.addEventListener("click", function () {
-        if (!numero) {
-          if (envioStatus) {
-            envioStatus.textContent = "Canal de WhatsApp ainda não configurado. "
-              + "Fale com a Copetro pelos canais de atendimento.";
-            envioStatus.style.color = "#b23c17";
-          }
-          return;
-        }
-
-        function valor(id) {
-          var el = campo(id);
-          return el && el.value ? el.value.trim() : "";
-        }
-
-        var linhas = [
-          "Olá! Fiz uma simulação no site da Copetro e gostaria de uma proposta.",
-          "",
-          "*Simulação*",
-          "Valor: " + amountOut.textContent,
-          "Prazo: " + monthsOut.textContent,
-          "Parcela estimada: " + installmentOut.textContent
-        ];
-        if (totalOut) linhas.push("Total estimado: " + totalOut.textContent);
-
-        linhas.push("", "*Meus dados*");
-        linhas.push("Nome: " + valor("lead-nome"));
-        linhas.push("Telefone: " + valor("lead-tel"));
-        if (valor("lead-email")) linhas.push("E-mail: " + valor("lead-email"));
-        linhas.push("Associado: " + valor("lead-assoc"));
-        if (valor("lead-vinculo")) linhas.push("Vínculo: " + valor("lead-vinculo"));
-        linhas.push("Finalidade: " + valor("lead-fim"));
-        if (valor("lead-renda")) linhas.push("Renda aproximada: " + valor("lead-renda"));
-        if (valor("lead-horario")) linhas.push("Melhor horário: " + valor("lead-horario"));
-
-        if (envioStatus) {
-          envioStatus.textContent = "Abrindo o WhatsApp com a sua simulação...";
-          envioStatus.style.color = "";
-        }
-        window.open("https://wa.me/" + numero + "?text=" + encodeURIComponent(linhas.join("\n")),
-                    "_blank", "noopener");
-      });
-    }
-  }
-
   /* ---------- Formularios que seguem para o WhatsApp ----------
      Qualquer <form data-whats-form> e montado automaticamente: o rotulo de
      cada campo vira o titulo da linha na mensagem. Campos vazios sao omitidos.
@@ -426,8 +252,12 @@
           var v = (c.value || "").trim();
 
           // obrigatorio e vazio
-          if (c.required && !v)
-            return aviso("Preencha o campo " + rotuloDoCampo(c, form).toLowerCase() + ".", c);
+          if (c.required && !v) {
+            var nomeCampo = rotuloDoCampo(c, form).replace(/[?:]\s*$/, "");
+            return aviso(c.tagName === "SELECT"
+              ? "Escolha uma opção em “" + nomeCampo + "”."
+              : "Preencha o campo “" + nomeCampo + "”.", c);
+          }
 
           // formato: vale tambem para campo opcional que foi preenchido
           if (!v) continue;

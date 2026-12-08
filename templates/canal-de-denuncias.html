@@ -2,7 +2,7 @@
 {% set page = 'canal-de-denuncias' %}
 
 {% block title %}Canal de Denúncias de ilicitudes | Copetro{% endblock %}
-{% block description %}Canal da Copetro para denúncia de ilicitudes. A denúncia pode ser feita anonimamente pelo telefone (31) 3889-7155, de 12h30 às 18h30.{% endblock %}
+{% block description %}Canal da Copetro para denúncia de ilicitudes. A denúncia pode ser feita anonimamente pelo telefone {{ contatos.ilicitudes }}, de {{ contatos.ilicitudes_horario }}.{% endblock %}
 
 {% block schema %}
 <script type="application/ld+json">
@@ -29,7 +29,7 @@
         cooperativa. <strong>A denúncia pode ser feita anonimamente.</strong>
       </p>
       <div class="btn-row">
-        <a class="btn btn--light" href="tel:+553138897155">(31) 3889-7155</a>
+        <a class="btn btn--light" href="tel:{{ contatos.ilicitudes_link }}">{{ contatos.ilicitudes }}</a>
         <a class="btn btn--ghost-light" href="#como-funciona">Como funciona</a>
       </div>
     </div>
@@ -48,7 +48,7 @@
           </svg>
         </div>
         <h3>Telefone exclusivo</h3>
-        <p><a href="tel:+553138897155"><strong>(31) 3889-7155</strong></a><br>
+        <p><a href="tel:{{ contatos.ilicitudes_link }}"><strong>{{ contatos.ilicitudes }}</strong></a><br>
            Linha dedicada ao canal, separada do atendimento geral.</p>
       </article>
 
@@ -59,7 +59,7 @@
           </svg>
         </div>
         <h3>Horário</h3>
-        <p><strong>12h30 às 18h30</strong><br>
+        <p><strong>{{ contatos.ilicitudes_horario }}</strong><br>
            De segunda a sexta-feira.</p>
       </article>
 

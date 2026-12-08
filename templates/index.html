@@ -1,8 +1,9 @@
 {% extends "_base.html" %}
+{% import "_icones.html" as ic %}
 {% set page = 'index' %}
 
-{% block title %}Copetro | Cooperativa de Crédito em Belo Horizonte, MG{% endblock %}
-{% block description %}Há 56 anos, a Copetro oferece crédito, benefícios e serviços financeiros aos seus associados. Cooperar é ter com quem contar. Simule seu empréstimo.{% endblock %}
+{% block title %}Copetro | Cooperativa de crédito do setor de petróleo em MG{% endblock %}
+{% block description %}Há 56 anos, a Copetro oferece crédito e benefícios a quem trabalha na Petrobras e nas empresas do setor de petróleo em Minas Gerais. Veja como se associar.{% endblock %}
 
 {% block head_extra %}
   <link rel="preload" as="image" fetchpriority="high"
@@ -22,23 +23,15 @@
       "name": "O que é a Copetro?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A Copetro é uma Cooperativa de Economia e Crédito Mútuo fundada em 1970. Ela nasceu da união de pessoas com um propósito em comum: cooperar para construir oportunidades. Oferece soluções financeiras, crédito e benefícios exclusivamente aos seus associados."
+        "text": "A Copetro é a Cooperativa de Economia e Crédito Mútuo dos Petroleiros no Estado de Minas Gerais, fundada em 1970. Oferece crédito, convênios e serviços financeiros exclusivamente aos seus associados, que são também donos da cooperativa."
       }
     },
     {
       "@type": "Question",
-      "name": "O que é uma cooperativa de crédito?",
+      "name": "Quem pode se associar à Copetro?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "É uma instituição financeira criada pela união de pessoas para oferecer serviços financeiros aos próprios associados. Diferente de um banco, quem usa os serviços também é dono da cooperativa: as decisões são tomadas em assembleia, no princípio de um associado, um voto, e as sobras do exercício retornam aos associados."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Quem pode contratar um empréstimo na Copetro?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "As linhas de crédito da Copetro são destinadas aos associados da cooperativa. Quem ainda não é associado pode entrar em contato pelos canais oficiais para entender como fazer parte."
+        "text": "Pelo Estatuto Social, podem se associar empregados da Petrobras e das empresas do grupo em Minas Gerais, aposentados que atendiam a esses critérios quando em atividade, familiares de associados (pais, cônjuge ou companheiro, dependentes legais e pensionistas) e as entidades previstas no Estatuto, como Sindipetro, Sitramico, CEPE, ASTAP e AMBEP, além dos empregados delas."
       }
     },
     {
@@ -46,7 +39,15 @@
       "name": "Como me torno associado da Copetro?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "O processo começa com um contato pelo formulário do site ou pelos canais oficiais. A equipe informa os documentos necessários e acompanha o cadastro. Com o cadastro aprovado, o associado passa a participar da cooperativa e a acessar os serviços."
+        "text": "Fale com a Copetro pelo WhatsApp, telefone ou formulário do site. Você preenche a proposta de admissão, que é analisada pelo Conselho de Administração. Com a proposta aceita, você integraliza a primeira cota de capital e passa a ser associado. O empréstimo pode ser solicitado depois de 30 dias de associação."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como solicito um empréstimo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Escolha a modalidade na página de Empréstimo e envie a solicitação pelo formulário ou pelo WhatsApp. A equipe da Copetro faz a simulação com as taxas vigentes e apresenta as condições para o seu caso."
       }
     }
   ]
@@ -56,8 +57,8 @@
 
 {% block content %}
 
-<!-- Hero -->
-<section class="hero hero--photo">
+<!-- Hero: a mensagem principal é o setor de petróleo -->
+<section class="hero hero--photo hero--home">
   <picture class="hero__bg">
     <source media="(max-width: 47.5em)" srcset="{{ url_for('static', filename='img/hero-mobile.webp') }}">
     <img src="{{ url_for('static', filename='img/hero-desktop.webp') }}" alt=""
@@ -65,103 +66,222 @@
   </picture>
   <div class="container">
     <div class="hero__inner">
-      <span class="hero__kicker">Cooperativa de crédito · desde 1970</span>
-      <h1>Cooperar é ter com quem contar.</h1>
+      <span class="hero__kicker">Cooperativa de crédito dos petroleiros · desde 1970</span>
+      <h1>A cooperativa de crédito de quem trabalha no setor de petróleo.</h1>
       <p class="lead">
-        Soluções financeiras, benefícios e serviços pensados para quem faz parte da Copetro.
+        Crédito, convênios e atendimento próximo para quem trabalha na Petrobras e nas empresas
+        do setor em Minas Gerais, para quem já se aposentou e para a sua família.
       </p>
       <div class="btn-row">
-        <a class="btn btn--light" href="/emprestimo#simulador">Simule seu empréstimo</a>
-        <a class="btn btn--ghost-light" href="/a-copetro">Conheça a Copetro</a>
+        <a class="btn btn--light" href="#quem-pode">Quero fazer parte</a>
+        <a class="btn btn--ghost-light" href="/emprestimo">Conheça o empréstimo</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Faixa de credibilidade -->
-<div class="trust-bar">
-  <div class="container trust-bar__inner" data-reveal-stagger>
-    <span class="trust-bar__item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 2.8 20 6v6c0 5-3.4 8.4-8 9.2-4.6-.8-8-4.2-8-9.2V6z"/><path d="m8.8 12 2.3 2.3 4.4-4.4"/>
-      </svg>
-      56 anos de história
-    </span>
-    <span class="trust-bar__item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="9" cy="8" r="3.2"/><path d="M2.5 19c.6-3.3 3.2-5.2 6.5-5.2s5.9 1.9 6.5 5.2"/><path d="M16.5 5.2a3.2 3.2 0 0 1 0 5.6"/>
-      </svg>
-      Um associado, um voto
-    </span>
-    <span class="trust-bar__item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M20.5 8.5 12 3 3.5 8.5"/><path d="M5 10v8m14-8v8M3 21h18M9.5 10v8m5-8v8"/>
-      </svg>
-      Cooperativismo de crédito
-    </span>
-    <span class="trust-bar__item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 21.5s7.5-4.6 7.5-9.7A4.3 4.3 0 0 0 12 8a4.3 4.3 0 0 0-7.5 3.8c0 5.1 7.5 9.7 7.5 9.7z"/>
-      </svg>
-      Atuação em Minas Gerais
-    </span>
+<!-- O que você procura? 6 atalhos em 2 linhas de 3 -->
+<section class="atalhos" aria-labelledby="atalhos-titulo">
+  <div class="container">
+    <div class="atalhos__painel">
+      <h2 class="atalhos__titulo" id="atalhos-titulo">O que você procura?</h2>
+      <ul class="atalhos__grade">
+        <li>
+          <a class="atalho" href="/emprestimo">
+            <span class="atalho__icone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="6" width="20" height="13" rx="2.5"/><path d="M2 10.5h20"/><path d="M6 15h4"/>
+              </svg>
+            </span>
+            <span class="atalho__texto"><strong>Empréstimo</strong><span>Modalidades e condições</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="atalho" href="#quem-pode">
+            <span class="atalho__icone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="10" cy="8" r="3.4"/><path d="M3.5 19.5c.6-3.4 3.3-5.5 6.5-5.5 1.5 0 2.9.4 4 1.2"/><path d="M18 14v6M15 17h6"/>
+              </svg>
+            </span>
+            <span class="atalho__texto"><strong>Quero me associar</strong><span>Quem pode e como fazer</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="atalho" href="/convenios">
+            <span class="atalho__icone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3.5 14.6 9l6 .9-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.4 9.9 9.4 9z"/>
+              </svg>
+            </span>
+            <span class="atalho__texto"><strong>Convênios</strong><span>Descontos com parceiros</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="atalho" href="{{ whatsapp_link() }}" target="_blank" rel="noopener">
+            <span class="atalho__icone">{{ ic.whatsapp(24) }}</span>
+            <span class="atalho__texto"><strong>WhatsApp</strong><span>Fale com o atendimento</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="atalho" href="/regulamentacoes">
+            <span class="atalho__icone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2.8h8l4.2 4.2v14.2H6z"/><path d="M14 2.8V7h4.2"/><path d="M9 13h6M9 16.5h4"/>
+              </svg>
+            </span>
+            <span class="atalho__texto"><strong>Estatuto e documentos</strong><span>Políticas e regulamentos</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="atalho" href="/ouvidoria">
+            <span class="atalho__icone">{{ ic.fone_ouvidoria(24) }}</span>
+            <span class="atalho__texto"><strong>Ouvidoria</strong><span>{{ contatos.ouvidoria }}</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
-</div>
+</section>
 
-<!-- Como podemos ajudar -->
-<section class="section">
+<!-- Quem pode se associar: o setor de petróleo em primeiro plano -->
+<section class="section" id="quem-pode">
+  <div class="container">
+    <div class="split split--quem">
+      <div data-reveal>
+        <span class="eyebrow">Feita para o setor de petróleo</span>
+        <h2>Quem pode fazer parte da Copetro</h2>
+        <p class="lead" style="margin-top:1rem;">
+          A Copetro nasceu em 1970 entre os petroleiros de Minas Gerais e segue dedicada a eles.
+          Aqui, quem usa os serviços também é dono da cooperativa.
+        </p>
+
+        <div class="area-acao">
+          <p class="area-acao__titulo">Presente nas unidades do setor em Minas</p>
+          <ul class="area-acao__lista">
+            <li>Refinaria Gabriel Passos (REGAP), Betim</li>
+            <li>Termelétrica Aureliano Chaves, Ibirité</li>
+            <li>Vibra Energia, Betim e Belo Horizonte</li>
+            <li>Liquigás, Betim</li>
+          </ul>
+          <p class="form-note">
+            Área de ação e critérios de associação conforme o
+            <a href="{{ url_for('static', filename='docs/Estatuto-Social-Copetro-AGE-2024.pdf') }}"
+               target="_blank" rel="noopener">Estatuto Social</a> (arts. 1º e 4º).
+          </p>
+        </div>
+
+        <div class="btn-row mt-lg">
+          <a class="btn btn--primary" href="/fale-conosco#associar">Quero ser associado</a>
+          <a class="btn btn--outline" href="{{ whatsapp_link('Olá! Quero saber como me associar à Copetro.') }}"
+             target="_blank" rel="noopener">{{ ic.whatsapp(18) }} Tirar dúvidas no WhatsApp</a>
+        </div>
+      </div>
+
+      <ul class="feature-list" data-reveal-stagger>
+        <li>
+          <span class="feature-list__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21V10l5-3v4l5-3v4l5-3v12z"/><path d="M18 21V4h3v17"/><path d="M7 16h2M12 16h2"/>
+            </svg>
+          </span>
+          <div>
+            <h3>Quem trabalha no setor</h3>
+            <p>Empregados da Petrobras e das empresas do grupo em Minas Gerais.</p>
+          </div>
+        </li>
+        <li>
+          <span class="feature-list__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/>
+            </svg>
+          </span>
+          <div>
+            <h3>Aposentados</h3>
+            <p>Quem se aposentou e, quando em atividade, atendia aos critérios de associação.</p>
+          </div>
+        </li>
+        <li>
+          <span class="feature-list__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="8" r="3.2"/><path d="M2.5 19c.6-3.3 3.2-5.2 6.5-5.2s5.9 1.9 6.5 5.2"/>
+              <path d="M16.5 5.2a3.2 3.2 0 0 1 0 5.6M18 13.9c2 .7 3.3 2.4 3.7 5.1"/>
+            </svg>
+          </span>
+          <div>
+            <h3>Família</h3>
+            <p>Pais, cônjuge ou companheiro(a), dependentes legais e pensionistas de associados.</p>
+          </div>
+        </li>
+        <li>
+          <span class="feature-list__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.5 8.5 12 3 3.5 8.5"/><path d="M5 10v8m14-8v8"/><path d="M3 21h18"/><path d="M9.5 10v8m5-8v8"/>
+            </svg>
+          </span>
+          <div>
+            <h3>Entidades do setor</h3>
+            <p>Sindipetro, Sitramico, CEPE, ASTAP e AMBEP, e também os empregados dessas entidades.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Serviços da cooperativa -->
+<section class="section section--cream">
   <div class="container">
     <div class="section-head section-head--center" data-reveal>
-      <span class="eyebrow">Atalhos</span>
-      <h2>Como podemos ajudar?</h2>
-      <p>Encontre rapidamente o serviço que você procura.</p>
+      <span class="eyebrow">Para o associado</span>
+      <h2>O que a Copetro oferece</h2>
+      <p>Soluções financeiras e benefícios pensados para quem faz parte da cooperativa.</p>
     </div>
 
-    <div class="grid grid--4" data-reveal-stagger>
-      <article class="card card--action">
-        <div class="card__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="6" width="20" height="13" rx="2.5"/><path d="M2 10.5h20"/><path d="M6 15h4"/>
-          </svg>
-        </div>
-        <h3>Empréstimos</h3>
-        <p>Encontre a opção de crédito que combina com seus objetivos.</p>
-        <a class="btn btn--outline" href="/emprestimo">Conheça as opções</a>
-      </article>
-
-      <article class="card card--action">
-        <div class="card__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.7-3.8 3.8-6 7.5-6s6.8 2.2 7.5 6"/>
-          </svg>
-        </div>
-        <h3>Área do Associado</h3>
-        <p>Acesse seus dados, serviços e informações de forma rápida e prática.</p>
-        <span class="btn btn--outline is-disabled" aria-disabled="true">Em breve</span>
-      </article>
-
-      <article class="card card--action">
-        <div class="card__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20.5 8.5 12 3 3.5 8.5"/><path d="M5 10v8m14-8v8"/><path d="M3 21h18"/><path d="M9.5 10v8m5-8v8"/>
-          </svg>
-        </div>
-        <h3>Convênios</h3>
-        <p>Confira benefícios e condições exclusivas para associados.</p>
-        <a class="btn btn--outline" href="/convenios">Ver convênios</a>
-      </article>
-
-      <article class="card card--action">
-        <div class="card__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M9.4 9.2a2.7 2.7 0 1 1 3.3 3.3c-.5.2-.7.7-.7 1.2v.5"/><path d="M12 17.2h.01"/>
-          </svg>
-        </div>
-        <h3>Dúvidas</h3>
-        <p>Encontre respostas para as perguntas mais frequentes.</p>
-        <a class="btn btn--outline" href="/fale-conosco#faq">Tirar minhas dúvidas</a>
-      </article>
+    <div class="grid grid--4 servicos" data-reveal-stagger>
+      <a class="servico" href="/emprestimo">
+        <span class="servico__foto">
+          <img src="{{ url_for('static', filename='img/foto-credito.webp') }}" alt=""
+               loading="lazy" width="800" height="534">
+        </span>
+        <span class="servico__corpo">
+          <strong class="servico__titulo">Empréstimo</strong>
+          <span class="servico__texto">Modalidades para diferentes momentos da sua vida, com análise feita pela própria cooperativa.</span>
+          <span class="link-arrow">Conheça as modalidades</span>
+        </span>
+      </a>
+      <a class="servico" href="/convenios">
+        <span class="servico__foto">
+          <img src="{{ url_for('static', filename='img/foto-convenios.webp') }}" alt=""
+               loading="lazy" width="800" height="534">
+        </span>
+        <span class="servico__corpo">
+          <strong class="servico__titulo">Convênios</strong>
+          <span class="servico__texto">Condições especiais com parceiros em saúde, educação, seguros, comércio e serviços.</span>
+          <span class="link-arrow">Ver convênios</span>
+        </span>
+      </a>
+      <a class="servico" href="/cooperativismo">
+        <span class="servico__foto">
+          <img src="{{ url_for('static', filename='img/foto-participacao.webp') }}" alt=""
+               loading="lazy" width="800" height="534">
+        </span>
+        <span class="servico__corpo">
+          <strong class="servico__titulo">Participação</strong>
+          <span class="servico__texto">Associado é dono: vota em assembleia, um associado, um voto, e participa dos resultados.</span>
+          <span class="link-arrow">Como funciona</span>
+        </span>
+      </a>
+      <a class="servico" href="/conteudos">
+        <span class="servico__foto">
+          <img src="{{ url_for('static', filename='img/foto-comunidade.webp') }}" alt=""
+               loading="lazy" width="800" height="534">
+        </span>
+        <span class="servico__corpo">
+          <strong class="servico__titulo">Conteúdos</strong>
+          <span class="servico__texto">Educação financeira, notícias da cooperativa e do setor para decidir melhor.</span>
+          <span class="link-arrow">Ler conteúdos</span>
+        </span>
+      </a>
     </div>
   </div>
 </section>
@@ -182,7 +302,7 @@
 
       <div class="story__content" data-reveal>
         <span class="eyebrow">Nossa história</span>
-        <h2>Uma cooperativa feita por pessoas, para pessoas.</h2>
+        <h2>Feita por petroleiros, para petroleiros.</h2>
         <p class="lead">
           Há 56 anos, a Copetro constrói uma história baseada em cooperação, confiança
           e participação.
@@ -214,69 +334,39 @@
   </div>
 </section>
 
-<!-- Ser associado é fazer parte -->
-<section class="section">
+<!-- Canais digitais -->
+<section class="section" id="canais">
   <div class="container">
-    <div class="split">
-      <div data-reveal>
-        <span class="eyebrow">Ser associado</span>
-        <h2>Ser associado é fazer parte.</h2>
-        <p class="lead" style="margin-top:1rem;">
-          Mais do que contratar um serviço, ser associado é participar de uma cooperativa
-          construída coletivamente.
-        </p>
-        <div class="btn-row mt-lg">
-          <a class="btn btn--primary" href="/fale-conosco#associar">Quero ser associado</a>
-        </div>
-      </div>
+    <div class="section-head section-head--center" data-reveal>
+      <span class="eyebrow">Canais digitais</span>
+      <h2>A Copetro perto de você</h2>
+      <p>Fale com a cooperativa pelo WhatsApp. Em breve, também pelo aplicativo e pela Área do Associado.</p>
+    </div>
 
-      <ul class="feature-list" data-reveal-stagger>
-        <li>
-          <span class="feature-list__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/>
-            </svg>
-          </span>
-          <div>
-            <h3>Crédito</h3>
-            <p>Soluções pensadas para diferentes momentos da sua vida.</p>
-          </div>
-        </li>
-        <li>
-          <span class="feature-list__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3.5 14.6 9l6 .9-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.4 9.9 9.4 9z"/>
-            </svg>
-          </span>
-          <div>
-            <h3>Benefícios</h3>
-            <p>Condições e vantagens disponíveis para associados.</p>
-          </div>
-        </li>
-        <li>
-          <span class="feature-list__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="9" cy="8" r="3.2"/><path d="M2.5 19c.6-3.3 3.2-5.2 6.5-5.2s5.9 1.9 6.5 5.2"/>
-              <path d="M16.5 5.2a3.2 3.2 0 0 1 0 5.6M18 13.9c2 .7 3.3 2.4 3.7 5.1"/>
-            </svg>
-          </span>
-          <div>
-            <h3>Participação</h3>
-            <p>Faça parte de uma cooperativa construída coletivamente.</p>
-          </div>
-        </li>
-        <li>
-          <span class="feature-list__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20.5 11.5A8 8 0 1 1 12 3.5"/><path d="M21 4.2 12 13.2l-2.6-2.6"/>
-            </svg>
-          </span>
-          <div>
-            <h3>Relacionamento</h3>
-            <p>Uma cooperativa próxima de quem faz parte dela.</p>
-          </div>
-        </li>
-      </ul>
+    <div class="grid grid--3 canais" data-reveal-stagger>
+      <article class="canal canal--destaque">
+        <span class="canal__icone">{{ ic.whatsapp(28) }}</span>
+        <h3>WhatsApp</h3>
+        <p>
+          <strong>{{ contatos.whatsapp }}</strong><br>
+          {{ contatos.horario }}.
+        </p>
+        <a class="btn btn--light" href="{{ whatsapp_link() }}" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+      </article>
+
+      <article class="canal">
+        <span class="canal__icone">{{ ic.celular(28) }}</span>
+        <h3>Aplicativo Copetro <span class="selo-breve">Em breve</span></h3>
+        <p>Em fase de integração para chegar à App Store e ao Google Play.</p>
+        <span class="btn btn--outline is-disabled" aria-disabled="true">Em breve</span>
+      </article>
+
+      <article class="canal">
+        <span class="canal__icone">{{ ic.pessoa(28) }}</span>
+        <h3>Área do Associado <span class="selo-breve">Em breve</span></h3>
+        <p>Seus dados, serviços e informações em um só lugar, de forma rápida e prática.</p>
+        <span class="btn btn--outline is-disabled" aria-disabled="true">Em breve</span>
+      </article>
     </div>
   </div>
 </section>
@@ -318,16 +408,113 @@
   </div>
 </section>
 
-<!-- CTA final -->
-<section class="section section--tight cta-band">
-  <div class="container cta-band__inner" data-reveal>
-    <div>
-      <h2>Pronto para fazer parte?</h2>
-      <p>Fale com a Copetro e entenda como se associar e acessar as soluções de crédito.</p>
-    </div>
-    <div class="btn-row">
-      <a class="btn btn--primary" href="/fale-conosco#associar">Quero ser associado</a>
-      <a class="btn btn--outline" href="/emprestimo#simulador">Simule seu empréstimo</a>
+<!-- Ajuda e localização (dúvidas: última seção antes do rodapé) -->
+<section class="section" id="ajuda">
+  <div class="container">
+    <div class="ajuda">
+      <div data-reveal>
+        <span class="eyebrow">Ajuda</span>
+        <h2>Dúvidas frequentes</h2>
+
+        <div class="accordion" style="margin-top:1.6rem;">
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button" data-accordion-trigger aria-expanded="false" aria-controls="home-faq-1">
+              O que é a Copetro?
+              <span class="accordion__sign" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+            </button>
+            <div class="accordion__panel" id="home-faq-1">
+              <p>
+                A Copetro é a Cooperativa de Economia e Crédito Mútuo dos Petroleiros no Estado de
+                Minas Gerais, fundada em 1970. Oferece crédito, convênios e serviços financeiros
+                exclusivamente aos seus associados, que são também donos da cooperativa.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button" data-accordion-trigger aria-expanded="false" aria-controls="home-faq-2">
+              Quem pode se associar à Copetro?
+              <span class="accordion__sign" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+            </button>
+            <div class="accordion__panel" id="home-faq-2">
+              <p>
+                Pelo Estatuto Social, podem se associar empregados da Petrobras e das empresas do
+                grupo em Minas Gerais, aposentados que atendiam a esses critérios quando em
+                atividade, familiares de associados (pais, cônjuge ou companheiro, dependentes
+                legais e pensionistas) e as entidades previstas no Estatuto, como Sindipetro,
+                Sitramico, CEPE, ASTAP e AMBEP, além dos empregados delas.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button" data-accordion-trigger aria-expanded="false" aria-controls="home-faq-3">
+              Como me torno associado?
+              <span class="accordion__sign" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+            </button>
+            <div class="accordion__panel" id="home-faq-3">
+              <p>
+                Fale com a Copetro pelo WhatsApp, telefone ou <a href="/fale-conosco#contato">formulário</a>.
+                Você preenche a proposta de admissão, que é analisada pelo Conselho de
+                Administração. Com a proposta aceita, você integraliza a primeira cota de capital
+                e passa a ser associado. O empréstimo pode ser solicitado depois de 30 dias de
+                associação.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button" data-accordion-trigger aria-expanded="false" aria-controls="home-faq-4">
+              Como solicito um empréstimo?
+              <span class="accordion__sign" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+            </button>
+            <div class="accordion__panel" id="home-faq-4">
+              <p>
+                Escolha a modalidade na <a href="/emprestimo">página de Empréstimo</a> e envie a
+                solicitação pelo formulário ou pelo WhatsApp. A equipe da Copetro faz a simulação
+                com as taxas vigentes e apresenta as condições para o seu caso.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="form-note" style="margin-top:1.4rem;">
+          Não encontrou sua resposta? Veja <a href="/fale-conosco#faq">todas as dúvidas</a> ou
+          fale com a <a href="/ouvidoria">Ouvidoria</a>.
+        </p>
+      </div>
+
+      <aside class="local" aria-labelledby="local-titulo" data-reveal>
+        <span class="local__pino">{{ ic.pino(24) }}</span>
+        <h2 class="local__titulo" id="local-titulo">Onde estamos</h2>
+        <address class="local__endereco">
+          Avenida Paraná, 485, 5º andar, Centro<br>
+          Belo Horizonte, MG, CEP 30120-020<br>
+          <span>Ao lado dos Correios da Avenida Paraná</span>
+        </address>
+
+        <ul class="local__lista">
+          <li>{{ ic.relogio(18) }} <span>{{ contatos.horario }}</span></li>
+          <li>{{ ic.telefone(18) }} <span><a href="tel:{{ contatos.telefone_link }}">{{ contatos.telefone }}</a> · <a href="{{ whatsapp_link() }}" target="_blank" rel="noopener">WhatsApp</a></span></li>
+          <li>{{ ic.fone_ouvidoria(18) }} <span>Ouvidoria <a href="tel:{{ contatos.ouvidoria_link }}">{{ contatos.ouvidoria }}</a></span></li>
+          <li>{{ ic.escudo(18) }} <span>{{ contatos.ilicitudes_nome }} <a href="tel:{{ contatos.ilicitudes_link }}">{{ contatos.ilicitudes }}</a></span></li>
+        </ul>
+
+        <div class="btn-row">
+          <a class="btn btn--light"
+             href="https://www.google.com/maps/dir/?api=1&amp;destination=Avenida+Paran%C3%A1%2C+485+-+Centro%2C+Belo+Horizonte+-+MG%2C+30120-020"
+             target="_blank" rel="noopener">Traçar rota</a>
+          <a class="btn btn--ghost-light" href="/onde-estamos">Ver no mapa</a>
+        </div>
+      </aside>
     </div>
   </div>
 </section>

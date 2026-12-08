@@ -65,6 +65,9 @@ def iniciar() -> None:
     """
     os.makedirs(UPLOADS_DIR, exist_ok=True)
 
+    if os.path.exists(POSTS_FILE) and _vazio_sem_uso():
+        os.remove(POSTS_FILE)          # volume criado sem semente (deploy anterior): semeia agora
+
     if os.path.exists(POSTS_FILE):
         _garantir_variantes()
         return
@@ -80,6 +83,16 @@ def iniciar() -> None:
         with open(POSTS_FILE, "w", encoding="utf-8") as fh:
             fh.write("[]")
     _garantir_variantes()
+
+
+def _vazio_sem_uso() -> bool:
+    """posts.json vazio e nenhuma ação registrada no painel: nunca foi usado de verdade."""
+    try:
+        with open(POSTS_FILE, encoding="utf-8") as fh:
+            vazio = json.load(fh) == []
+    except (OSError, ValueError):
+        return False
+    return vazio and not os.path.exists(LOG_FILE) and os.path.exists(SEED_POSTS)
 
 
 def _garantir_variantes() -> None:

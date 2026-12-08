@@ -29,6 +29,29 @@ SITE_URL = os.environ.get("SITE_URL", "https://www.copetro.com.br").rstrip("/")
 # Para trocar sem mexer no codigo, defina WHATSAPP_NUMERO no ambiente.
 WHATSAPP_NUMERO = os.environ.get("WHATSAPP_NUMERO", "553132014412")
 
+# Contatos e horarios exibidos no site inteiro (cabecalho, rodape, paginas de
+# atendimento e dados estruturados). Mude aqui e todas as paginas acompanham.
+CONTATOS = {
+    "telefone": "(31) 3201-4412",
+    "telefone_link": "+553132014412",
+    "whatsapp": "(31) 3201-4412",
+    "email": "faleconosco@copetro.org.br",
+    # horario da sede e do atendimento (reuniao de 26/11)
+    "horario": "Segunda a sexta, das 08h às 12h e das 13h às 17h",
+    "horario_curto": "Seg. a sex., 08h às 12h e 13h às 17h",
+    "ouvidoria": "0800 042 0003",
+    "ouvidoria_link": "08000420003",
+    "ouvidoria_email": "ouvidoria@copetro.org.br",
+    # Canal de ilicitudes. PENDENCIAS_3 traz (31) 3889-7755; o manual do canal
+    # (Rev02) e o site antigo trazem (31) 3889-7155. Nome do canal e numero
+    # aguardam confirmacao da Copetro: ao confirmar, troque so estas linhas.
+    "ilicitudes_nome": "Canal de denúncia de ilicitudes",
+    "ilicitudes": "(31) 3889-7755",
+    "ilicitudes_link": "+553138897755",
+    "ilicitudes_horario": "12h30 às 18h30",
+    "referencia": "ao lado dos Correios da Avenida Paraná",
+}
+
 # pastas explícitas: funciona rodando de qualquer diretório (python "caminho/app.py")
 app = Flask(__name__, template_folder=TEMPLATES_DIR, static_folder=STATIC_DIR)
 
@@ -73,14 +96,15 @@ app.register_blueprint(admin_bp)
 # (slug, prioridade, frequência, título, resumo para o llms.txt)
 PAGES = [
     ("index", "1.0", "weekly", "Home",
-     "Apresenta a Copetro, os principais serviços (empréstimo, área do "
-     "associado, convênios) e as últimas notícias."),
+     "Apresenta a Copetro, cooperativa de crédito de quem trabalha no setor de "
+     "petróleo em Minas Gerais: quem pode se associar, serviços (empréstimo, "
+     "convênios), canais digitais e as últimas notícias."),
     ("emprestimo", "0.9", "monthly", "Empréstimo",
-     "Linhas de crédito para associados, simulador de parcelas, passo a passo "
-     "da contratação e dúvidas frequentes sobre empréstimo."),
+     "Modalidades de empréstimo para associados, formulário de solicitação, "
+     "passo a passo da contratação e dúvidas frequentes sobre empréstimo."),
     ("a-copetro", "0.8", "monthly", "A Copetro",
-     "Quem somos, visão, missão, princípios, estatuto social e as "
-     "regulamentações que regem a cooperativa."),
+     "Quem somos, visão, missão, princípios, organização, conselhos e "
+     "diretoria, estatuto social e canais de atendimento."),
     ("cooperativismo", "0.8", "monthly", "Cooperativismo",
      "O que é cooperativismo, cooperativismo de crédito, os 7 princípios, os "
      "símbolos e os direitos e deveres do associado."),
@@ -95,17 +119,19 @@ PAGES = [
      "segurança cibernética e proteção de dados."),
     ("canal-de-denuncias", "0.6", "yearly", "Canal de Denúncias",
      "Canal para denúncia de ilicitudes e violações do Código de Ética. "
-     "Pode ser anônima, pelo telefone (31) 3889-7155, das 12h30 às 18h30."),
+     f"Pode ser anônima, pelo telefone {CONTATOS['ilicitudes']}, das "
+     f"{CONTATOS['ilicitudes_horario']}."),
     ("ouvidoria", "0.7", "yearly", "Ouvidoria",
      "Canal de última instância para reclamações não resolvidas no atendimento. "
-     "Telefone 0800-042-0003 e e-mail ouvidoria@copetro.org.br."),
+     f"Telefone {CONTATOS['ouvidoria']} e e-mail {CONTATOS['ouvidoria_email']}."),
     ("onde-estamos", "0.6", "yearly", "Onde estamos",
-     "Endereço da sede em Belo Horizonte, horário de atendimento e como chegar."),
+     "Endereço da sede em Belo Horizonte, ao lado dos Correios da Avenida "
+     "Paraná, horário de atendimento e como chegar."),
     ("acessibilidade", "0.3", "yearly", "Acessibilidade",
      "Recursos de acessibilidade do site e como relatar barreiras encontradas."),
     ("fale-conosco", "0.7", "monthly", "Fale Conosco",
-     "Canais de atendimento, formulário de contato, como se associar e "
-     "perguntas frequentes."),
+     "Canais de atendimento (telefone, WhatsApp, e-mail e aplicativo em breve), "
+     "formulário de contato, como se associar e perguntas frequentes."),
     ("politica-de-privacidade", "0.3", "yearly", "Política de Privacidade",
      "Como a Copetro trata dados pessoais, conforme a LGPD (Lei 13.709/2018)."),
     ("politica-de-cookies", "0.3", "yearly", "Política de Cookies",
@@ -174,12 +200,12 @@ def conteudo(slug):
 # Termos extras de busca por pagina (sinonimos que o usuario digita,
 # mas que nao aparecem no titulo nem no resumo)
 BUSCA_EXTRA = {
-    "emprestimo": "credito simulador parcela financiamento consignado antecipacao 13o plr taxa juros",
-    "a-copetro": "quem somos historia missao visao principios estatuto",
+    "emprestimo": "credito simulador simulacao parcela financiamento consignado antecipacao 13o plr taxa juros modalidades",
+    "a-copetro": "quem somos historia missao visao principios estatuto conselho diretoria fiscal compliance comissao de credito",
     "cooperativismo": "cooperativa principios simbolos direitos deveres assembleia",
-    "fale-conosco": "contato telefone email endereco duvidas faq associar",
-    "ouvidoria": "reclamacao protocolo bacen 0800 manifestacao sugestao elogio",
-    "canal-de-denuncias": "denuncia ilicitude anonima etica fraude assedio compliance",
+    "fale-conosco": "contato telefone whatsapp email endereco duvidas faq associar aplicativo app horario",
+    "ouvidoria": "reclamacao protocolo bacen 0800 manifestacao sugestao elogio ilicitudes",
+    "canal-de-denuncias": "denuncia ilicitude ilicitudes anonima etica fraude assedio compliance",
     "regulamentacoes": "politicas manuais documentos pdf codigo de etica regimento balanco estatuto",
     "onde-estamos": "endereco sede mapa como chegar horario atendimento presencial",
     "acessibilidade": "libras vlibras leitor de tela teclado contraste inclusao",
@@ -395,8 +421,11 @@ def llms_txt():
         "## Observações",
         "",
         "- Os produtos de crédito são destinados a associados da cooperativa.",
-        "- O simulador de empréstimo do site usa taxa ilustrativa e não constitui "
-        "proposta de crédito; as condições dependem de análise.",
+        "- Podem se associar empregados da Petrobras e das empresas do grupo em "
+        "Minas Gerais, aposentados e familiares, conforme o Estatuto Social.",
+        "- O site não faz simulação de empréstimo: a simulação e as condições "
+        "são apresentadas pela Copetro, após a solicitação e a análise.",
+        f"- Atendimento: {CONTATOS['horario']}.",
         "- A Copetro nunca solicita senhas, códigos de verificação ou pagamentos "
         "por telefone, e-mail ou mensagem.",
         f"- Contato: {SITE_URL}/fale-conosco",
@@ -412,7 +441,14 @@ def inject_seo():
     """Disponibiliza a URL canônica da página atual para os templates."""
     path = request.path.rstrip("/") or "/"
     return {"site_url": SITE_URL, "canonical_url": SITE_URL + path,
-            "whatsapp": WHATSAPP_NUMERO}
+            "whatsapp": WHATSAPP_NUMERO, "contatos": CONTATOS}
+
+
+@app.template_global("whatsapp_link")
+def whatsapp_link(mensagem="Olá! Vim pelo site da Copetro e gostaria de atendimento."):
+    """Link wa.me para conversar direto, com a primeira mensagem ja escrita."""
+    from urllib.parse import quote
+    return f"https://wa.me/{WHATSAPP_NUMERO}?text={quote(mensagem)}"
 
 
 # --------------------------------------------------------------------------
