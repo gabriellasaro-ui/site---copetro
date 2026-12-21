@@ -100,8 +100,9 @@ PAGES = [
      "petróleo em Minas Gerais: quem pode se associar, serviços (empréstimo, "
      "convênios), canais digitais e as últimas notícias."),
     ("emprestimo", "0.9", "monthly", "Empréstimo",
-     "Modalidades de empréstimo para associados, formulário de solicitação, "
-     "passo a passo da contratação e dúvidas frequentes sobre empréstimo."),
+     "Modalidades de empréstimo para associados (sazonais: material escolar, "
+     "renovação de matrícula, IPTU e IPVA; imposto de renda; reforma e construção; "
+     "pessoal; educação), formulário de solicitação, passo a passo e dúvidas frequentes."),
     ("a-copetro", "0.8", "monthly", "A Copetro",
      "Quem somos, visão, missão, princípios, organização, conselhos e "
      "diretoria, estatuto social e canais de atendimento."),
@@ -200,7 +201,7 @@ def conteudo(slug):
 # Termos extras de busca por pagina (sinonimos que o usuario digita,
 # mas que nao aparecem no titulo nem no resumo)
 BUSCA_EXTRA = {
-    "emprestimo": "credito simulador simulacao parcela financiamento consignado antecipacao 13o plr taxa juros modalidades",
+    "emprestimo": "credito simulador simulacao parcela financiamento consignado taxa juros modalidades sazonal sazonais material escolar matricula iptu ipva imposto de renda irpf reforma construcao obra",
     "a-copetro": "quem somos historia missao visao principios estatuto conselho diretoria fiscal compliance comissao de credito",
     "cooperativismo": "cooperativa principios simbolos direitos deveres assembleia",
     "fale-conosco": "contato telefone whatsapp email endereco duvidas faq associar aplicativo app horario",

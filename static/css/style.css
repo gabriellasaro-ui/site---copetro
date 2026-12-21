@@ -2598,3 +2598,102 @@ body.menu-aberto .whats-flutuante { display: none; }
   .footer__contatos { grid-template-columns: 1fr; }
   .footer { padding-bottom: 96px; }   /* o WhatsApp flutuante não cobre o rodapé */
 }
+
+/* ---------- Empréstimo: modalidades (revisão de 21/12) ----------
+   Sazonais num painel verde-claro; IR e reforma nos cards do site;
+   pessoal e educação numa lista compacta, com menos peso. */
+.sazonais {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-areas: "texto itens" "acao itens";
+  column-gap: clamp(28px, 4vw, 56px);
+  row-gap: 1.6rem;
+  padding: clamp(28px, 4vw, 48px);
+  margin-bottom: 24px;
+  background: var(--green-050);
+  border-radius: var(--radius-lg);
+}
+.sazonais__icone {
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(140deg, var(--green-600), var(--green-800));
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(0, 122, 54, .28);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.1rem;
+}
+.sazonais__icone svg { width: 27px; height: 27px; }
+.sazonais h3 { font-size: clamp(1.5rem, 2.4vw, 1.85rem); margin-bottom: .5rem; }
+.sazonais__texto { grid-area: texto; align-self: end; }
+.sazonais__texto > p { color: var(--body); max-width: 42ch; text-wrap: pretty; }
+.sazonais__texto > .sazonais__nota {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-top: 1rem;
+  font-weight: 600;
+  font-size: .95rem;
+  color: var(--green-800);
+}
+.sazonais__nota svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; color: var(--green-600); }
+.sazonais__acao { grid-area: acao; align-self: start; }
+.sazonais__itens { grid-area: itens; align-self: center; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.sazonais__itens li {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 22px 20px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.02rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.sazonais__ico {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: var(--green-050);
+  color: var(--green-700);
+  display: flex; align-items: center; justify-content: center;
+}
+.sazonais__ico svg { width: 22px; height: 22px; }
+
+.modalidades-outras { margin-top: clamp(40px, 5vw, 56px); }
+.modalidades-outras__titulo { font-size: 1.15rem; margin-bottom: 12px; }
+.modalidades-outras__lista {
+  list-style: none;
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px;
+}
+.modalidades-outras__lista li {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.modalidades-outras__ico {
+  width: 40px; height: 40px; flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--green-050);
+  color: var(--green-700);
+  display: flex; align-items: center; justify-content: center;
+}
+.modalidades-outras__ico svg { width: 21px; height: 21px; }
+.modalidades-outras__texto { flex: 1; min-width: 0; color: var(--muted); font-size: .94rem; line-height: 1.5; }
+.modalidades-outras__texto strong { display: block; font-family: var(--font-display); font-size: 1rem; color: var(--ink); }
+.modalidades-outras__lista .link-arrow { margin-left: auto; white-space: nowrap; }
+
+@media (max-width: 64em) {
+  .sazonais { grid-template-columns: 1fr; grid-template-areas: "texto" "itens" "acao"; }
+  .sazonais__itens { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 47.5em) {
+  .sazonais__itens { grid-template-columns: 1fr 1fr; }
+  .sazonais__acao .btn { width: 100%; }
+  .modalidades-outras__lista { grid-template-columns: 1fr; }
+}
+@media (max-width: 30em) {
+  .sazonais__itens { gap: 10px; }
+  .sazonais__itens li { padding: 16px 14px; gap: 10px; font-size: .95rem; }
+  .sazonais__ico { width: 38px; height: 38px; }
+  .modalidades-outras__lista li { flex-wrap: wrap; row-gap: 6px; }
+  .modalidades-outras__texto { flex-basis: calc(100% - 56px); }
+  .modalidades-outras__lista .link-arrow { margin-left: 56px; }
+}

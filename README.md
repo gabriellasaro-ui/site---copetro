@@ -325,7 +325,7 @@ Dependem da Copetro:
 1. `SITE_URL`, senha do painel e `SECRET_KEY` de produção.
 2. **Governança** (`/a-copetro#conselheiros`): conferir a grafia de "Martinho Olveira Linhares" e se os nomes levam acento (estão sem acento, como no documento da Copetro); enviar o texto sobre o processo de escolha da Diretoria Executiva (hoje resumido dos arts. 37 e 42 do estatuto).
 3. **Nome e e-mail do Encarregado (DPO)** (item da Política de Privacidade).
-4. **Nova tabela de taxas** (Normal, Imobiliário, Parcela única, Sazonal, Sazonal IRPF, Saúde): em espera; as modalidades atuais seguem no site.
+4. **Taxas das modalidades:** crédito emergencial, antecipação de 13º e antecipação de PLR saíram do site em 21/12 até a Copetro redefinir as taxas. Em destaque: sazonais (material escolar, renovação de matrícula, IPTU e IPVA, com a mesma taxa e condições), imposto de renda e reforma e construção. Pessoal e educação seguem como outras modalidades.
 5. Tabela de tarifas.
 6. Demonstrações financeiras atuais (só há 2022).
 7. Revisão jurídica das políticas.
