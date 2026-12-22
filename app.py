@@ -29,6 +29,9 @@ SITE_URL = os.environ.get("SITE_URL", "https://www.copetro.com.br").rstrip("/")
 # Para trocar sem mexer no codigo, defina WHATSAPP_NUMERO no ambiente.
 WHATSAPP_NUMERO = os.environ.get("WHATSAPP_NUMERO", "553132014412")
 
+# Área do Associado: portal FACWEB da Copetro (sistema de gestão da Fácil Informática).
+AREA_ASSOCIADO_URL = os.environ.get("AREA_ASSOCIADO_URL", "https://wscredcopetro.facilinformatica.com.br/")
+
 # Contatos e horarios exibidos no site inteiro (cabecalho, rodape, paginas de
 # atendimento e dados estruturados). Mude aqui e todas as paginas acompanham.
 CONTATOS = {
@@ -102,7 +105,7 @@ PAGES = [
     ("emprestimo", "0.9", "monthly", "Empréstimo",
      "Modalidades de empréstimo para associados (sazonais: material escolar, "
      "renovação de matrícula, IPTU e IPVA; imposto de renda; reforma e construção; "
-     "pessoal; educação), formulário de solicitação, passo a passo e dúvidas frequentes."),
+     "parcela única; pessoal; educação), formulário de solicitação, passo a passo e dúvidas frequentes."),
     ("a-copetro", "0.8", "monthly", "A Copetro",
      "Quem somos, visão, missão, princípios, organização, conselhos e "
      "diretoria, estatuto social e canais de atendimento."),
@@ -201,7 +204,7 @@ def conteudo(slug):
 # Termos extras de busca por pagina (sinonimos que o usuario digita,
 # mas que nao aparecem no titulo nem no resumo)
 BUSCA_EXTRA = {
-    "emprestimo": "credito simulador simulacao parcela financiamento consignado taxa juros modalidades sazonal sazonais material escolar matricula iptu ipva imposto de renda irpf reforma construcao obra",
+    "emprestimo": "credito simulador simulacao parcela financiamento consignado taxa juros modalidades sazonal sazonais material escolar matricula iptu ipva imposto de renda irpf reforma construcao obra parcela unica",
     "a-copetro": "quem somos historia missao visao principios estatuto conselho diretoria fiscal compliance comissao de credito",
     "cooperativismo": "cooperativa principios simbolos direitos deveres assembleia",
     "fale-conosco": "contato telefone whatsapp email endereco duvidas faq associar aplicativo app horario",
@@ -211,7 +214,7 @@ BUSCA_EXTRA = {
     "onde-estamos": "endereco sede mapa como chegar horario atendimento presencial",
     "acessibilidade": "libras vlibras leitor de tela teclado contraste inclusao",
     "convenios": "beneficios parceiros descontos vantagens",
-    "area-do-associado": "login acesso senha portal",
+    "area-do-associado": "login acesso senha portal facweb area de membros entrar",
     "politica-de-privacidade": "lgpd dados pessoais titular dpo encarregado",
     "politica-de-cookies": "cookies consentimento rastreamento",
     "conteudos": "noticias blog artigos dicas",
@@ -427,6 +430,7 @@ def llms_txt():
         "- O site não faz simulação de empréstimo: a simulação e as condições "
         "são apresentadas pela Copetro, após a solicitação e a análise.",
         f"- Atendimento: {CONTATOS['horario']}.",
+        f"- Área do Associado (portal FACWEB): {AREA_ASSOCIADO_URL}",
         "- A Copetro nunca solicita senhas, códigos de verificação ou pagamentos "
         "por telefone, e-mail ou mensagem.",
         f"- Contato: {SITE_URL}/fale-conosco",
@@ -442,7 +446,8 @@ def inject_seo():
     """Disponibiliza a URL canônica da página atual para os templates."""
     path = request.path.rstrip("/") or "/"
     return {"site_url": SITE_URL, "canonical_url": SITE_URL + path,
-            "whatsapp": WHATSAPP_NUMERO, "contatos": CONTATOS}
+            "whatsapp": WHATSAPP_NUMERO, "contatos": CONTATOS,
+            "area_associado_url": AREA_ASSOCIADO_URL}
 
 
 @app.template_global("whatsapp_link")

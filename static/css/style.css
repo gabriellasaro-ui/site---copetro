@@ -2253,20 +2253,6 @@ p a:not(.btn):not(.link-arrow):not(.news-card):hover,
 /* ---------- Área do Associado fixa no canto superior direito ---------- */
 .header__acesso { gap: .45rem; }
 .header__acesso svg { flex-shrink: 0; }
-.header__breve {
-  font-family: var(--font-display);
-  font-size: .6rem;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  line-height: 1;
-  background: var(--green-900);
-  color: var(--lime-300);
-  padding: 4px 7px;
-  border-radius: 999px;
-}
-/* sem destino: no hover continua lima, nao vira verde */
-.header .btn--primary.is-disabled:hover { background: var(--lime-400); color: var(--green-900); }
 .header .btn { width: auto; }
 @media (max-width: 63.99em) {
   .header__inner { gap: 12px; }
@@ -2274,7 +2260,7 @@ p a:not(.btn):not(.link-arrow):not(.news-card):hover,
   .nav-toggle { order: 3; margin-left: 0; }
 }
 @media (max-width: 30em) {
-  .header__acesso-extra, .header__breve { display: none; }
+  .header__acesso-extra { display: none; }
   .header__acesso { padding: 10px 14px; }
   .logo--lockup img { height: 38px; }
 }

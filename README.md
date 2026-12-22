@@ -181,7 +181,7 @@ fontes/                 Material de trabalho (banners e imagens originais).
 | `/onde-estamos`, `/fale-conosco` | Sede, mapa, contato |
 | `/acessibilidade` | Declaração |
 | `/politica-de-privacidade`, `/politica-de-cookies` | LGPD |
-| `/area-do-associado` | Login (bloqueado, sem destino) |
+| `/area-do-associado` | Página de acesso com botão para o portal FACWEB (o login acontece lá, não neste site) |
 | `/busca?q=` | Busca interna (`noindex`) |
 | `/admin` | Painel |
 | `/media/<arquivo>` | Imagens enviadas pelo painel |
@@ -218,7 +218,7 @@ Telefones, horário, Ouvidoria, canal de ilicitudes e ponto de referência ficam
 
 ## Formulários e WhatsApp
 
-Todos entregam no WhatsApp, **exceto o login da Área do Associado**: credencial nunca vai para o WhatsApp. Esse formulário fica bloqueado (`data-form-pending`) e o handler genérico ignora qualquer campo `password`.
+Todos entregam no WhatsApp. O site não tem formulário de login: a Área do Associado abre o portal FACWEB da Copetro em nova aba (`AREA_ASSOCIADO_URL` em `app.py`, disponível nos templates como `area_associado_url`). Por segurança, o handler genérico ignora qualquer campo `password`.
 
 Para ligar um formulário novo:
 
@@ -314,7 +314,7 @@ Poppins nos títulos, Inter no corpo.
 - Nunca use `.lead` como nome de componente: é a classe do texto de destaque do site inteiro.
 - `img { height: auto }`; altura fixa só com `object-fit: cover` proposital.
 - A atribuição ao OpenStreetMap abaixo do mapa é exigência de licença. Não remova.
-- O botão "Área do Associado" é inerte (`<span>`). Para religar, volte a `<a href>`.
+- O botão "Área do Associado" (topo, rodapé, home, FAQ e `/area-do-associado`) aponta para `AREA_ASSOCIADO_URL`. Para trocar o endereço, mude só essa constante (ou a variável de ambiente de mesmo nome).
 
 ---
 
@@ -325,18 +325,17 @@ Dependem da Copetro:
 1. `SITE_URL`, senha do painel e `SECRET_KEY` de produção.
 2. **Governança** (`/a-copetro#conselheiros`): conferir a grafia de "Martinho Olveira Linhares" e se os nomes levam acento (estão sem acento, como no documento da Copetro); enviar o texto sobre o processo de escolha da Diretoria Executiva (hoje resumido dos arts. 37 e 42 do estatuto).
 3. **Nome e e-mail do Encarregado (DPO)** (item da Política de Privacidade).
-4. **Taxas das modalidades:** crédito emergencial, antecipação de 13º e antecipação de PLR saíram do site em 21/12 até a Copetro redefinir as taxas. Em destaque: sazonais (material escolar, renovação de matrícula, IPTU e IPVA, com a mesma taxa e condições), imposto de renda e reforma e construção. Pessoal e educação seguem como outras modalidades.
+4. **Taxas das modalidades:** crédito emergencial, antecipação de 13º e antecipação de PLR saíram do site em 21/12 até a Copetro redefinir as taxas. Em destaque: sazonais (material escolar, renovação de matrícula, IPTU e IPVA, com a mesma taxa e condições), imposto de renda, reforma e construção e parcela única (incluída em 22/12). Pessoal e educação seguem como outras modalidades.
 5. Tabela de tarifas.
 6. Demonstrações financeiras atuais (só há 2022).
 7. Revisão jurídica das políticas.
 8. Decisão sobre protocolo formal da Ouvidoria.
-9. Ligar a Área do Associado quando existir.
-10. Confirmar que o número 553132014412 está no WhatsApp Business.
-11. Enviar o sitemap ao Search Console e validar o JSON-LD.
-12. Teste em Safari/iOS e Android reais (só foi testado em Chromium emulado).
-13. Primeiro build Docker no EasyPanel.
-14. **Canal de ilicitudes:** confirmar número (3889-7755 ou 3889-7155) e nome. Mudar só em `CONTATOS` (`app.py`); o manual em PDF do canal ainda traz 3889-7155.
-15. Item "(31) 3201-4412, opção 2": em espera.
-16. Confirmar se o novo estatuto substitui o antigo (o arquivo antigo `EstatutoPDF.pdf` foi removido e pode ser recuperado pelo git).
-17. Imagens e direção da nova home (setor de petróleo); as fotos atuais são provisórias.
-18. Domínio na King Host: apontar só depois de tudo aprovado.
+9. Confirmar que o número 553132014412 está no WhatsApp Business.
+10. Enviar o sitemap ao Search Console e validar o JSON-LD.
+11. Teste em Safari/iOS e Android reais (só foi testado em Chromium emulado).
+12. Primeiro build Docker no EasyPanel.
+13. **Canal de ilicitudes:** confirmar número (3889-7755 ou 3889-7155) e nome. Mudar só em `CONTATOS` (`app.py`); o manual em PDF do canal ainda traz 3889-7155.
+14. Item "(31) 3201-4412, opção 2": em espera.
+15. Confirmar se o novo estatuto substitui o antigo (o arquivo antigo `EstatutoPDF.pdf` foi removido e pode ser recuperado pelo git).
+16. Imagens e direção da nova home (setor de petróleo); as fotos atuais são provisórias.
+17. Domínio na King Host: apontar só depois de tudo aprovado.

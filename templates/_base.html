@@ -276,13 +276,13 @@
       </nav>
 
       <!-- Acesso fixo no canto superior direito, em todas as larguras.
-           Ainda sem destino: a Área do Associado está em desenvolvimento. -->
+           Abre o portal FACWEB da Copetro (AREA_ASSOCIADO_URL em app.py). -->
       <div class="header__cta">
-        <span class="btn btn--primary btn--sm is-disabled header__acesso" aria-disabled="true" title="Em breve">
+        <a class="btn btn--primary btn--sm header__acesso" href="{{ area_associado_url }}" target="_blank" rel="noopener">
           {{ ic.pessoa(17) }}
           <span><span class="header__acesso-extra">Área do </span>Associado</span>
-          <span class="header__breve">em breve</span>
-        </span>
+          <span class="visually-hidden">(abre em nova aba)</span>
+        </a>
       </div>
     </div>
   </header>
@@ -351,7 +351,7 @@
             <li><a href="/emprestimo#solicitar">Solicitar empréstimo</a></li>
             <li><a href="/convenios">Convênios</a></li>
             <li><a href="/conteudos">Conteúdos</a></li>
-            <li><span class="footer__soon">Área do Associado <em>(em breve)</em></span></li>
+            <li><a href="{{ area_associado_url }}" target="_blank" rel="noopener">Área do Associado</a></li>
             <li><span class="footer__soon">Aplicativo Copetro <em>(em breve)</em></span></li>
           </ul>
         </div>
