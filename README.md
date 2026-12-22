@@ -56,13 +56,24 @@ ADMIN_PASSWORD=uma-senha COOKIE_SECURE=0 python app.py
 
 > **O `docker build` não foi executado no ambiente de desenvolvimento** (sem Docker instalado). O Dockerfile, o entrypoint e o gunicorn tiveram a lógica testada por partes, mas o primeiro build real acontece no EasyPanel. Se falhar, o log do build indica a linha.
 
-1. **Repositório.** O EasyPanel constrói a partir do Git. Esta pasta ainda não é um repositório: rode `git init`, faça o commit e envie ao GitHub (`.gitignore` e `.gitattributes` já estão prontos).
+1. **Repositório.** O EasyPanel constrói a partir do GitHub: `gabriellasaro-ui/site---copetro`, branch `main`.
 2. **App.** *Project → Create → App*.
 3. **Source.** GitHub, escolha repositório e branch. **Build: Dockerfile** (caminho `Dockerfile`).
 4. **Environment.** Cole as variáveis da seção abaixo. Obrigatórias: `SITE_URL`, `ADMIN_PASSWORD_HASH` (ou `ADMIN_PASSWORD`), `SECRET_KEY`.
 5. **Mounts (obrigatório).** Volume com caminho **`/data`**. Sem ele, cada deploy apaga o que a equipe publicou.
-6. **Domains.** Domínio, **porta `6000`**, HTTPS ligado.
-7. **Deploy.**
+6. **Domains.** `copetro.org.br` e `www.copetro.org.br`, **porta `6000`**, HTTPS ligado. O app leva o `www` para `copetro.org.br`.
+7. **Deploy.** Antes de trocar o DNS, teste pelo endereço provisório que o EasyPanel dá ao app.
+8. **Área do Associado antiga (`/sistema`).** Ela é um sistema em PHP que continua na KingHost. Crie um segundo app no mesmo projeto, do mesmo repositório, com **Build: Dockerfile** no caminho `sistema-proxy/Dockerfile`, domínio `copetro.org.br` com **caminho `/sistema`**, porta `80`, HTTPS ligado. Esse nginx ([`sistema-proxy/nginx.conf`](sistema-proxy/nginx.conf)) repassa `copetro.org.br/sistema/...` para a KingHost: os associados seguem entrando pelo mesmo endereço. Por isso o plano de hospedagem da KingHost precisa continuar ativo enquanto o `/sistema` for usado.
+
+**Trocar o domínio para o EasyPanel.** O DNS de `copetro.org.br` está na KingHost (*Gerenciar DNS* no painel do domínio). Mude só isto:
+
+| Registro | Antes | Depois |
+|---|---|---|
+| `copetro.org.br` A | IP da KingHost | IP do servidor do EasyPanel |
+| `copetro.org.br` AAAA (IPv6) | IP da KingHost | **apagar** (se ficar, parte dos visitantes continua indo para a KingHost) |
+| `www` CNAME | `web10f70.kinghost.net` | A com o IP do EasyPanel |
+
+**Não mexa** em MX, TXT (SPF), `mail`, `webmail`, `smtp` e `ftp`: o e-mail do domínio fica na UOL Host e não depende do site. A troca leva até 1 hora (TTL de 3600 s); o certificado HTTPS do EasyPanel sai sozinho quando o DNS chegar.
 
 Conferência após o deploy:
 
@@ -72,6 +83,8 @@ Conferência após o deploy:
 | `/` | site com fontes e imagens |
 | `/admin` | tela de login (404 se a senha não foi definida) |
 | `/robots.txt`, `/sitemap.xml` | URLs com o seu domínio |
+| `/sistema/` | tela de login da Área do Associado antiga |
+| `/quem-somos`, `/emprestimo/` | vão para `/a-copetro` e `/emprestimo` |
 
 Atualizar: `git push` e *Deploy*. O que foi publicado pelo painel permanece, pois vive no volume.
 
@@ -84,8 +97,12 @@ Backup: tudo que é editável está em `/data` (`posts.json`, `posts.json.bak`, 
 | Login não "pega" | `COOKIE_SECURE=1` acessando por `http://` |
 | Conteúdos somem a cada deploy | Volume `/data` não montado |
 | Canonical/sitemap com domínio errado | `SITE_URL` não definido |
+| `/sistema` dá 404 do site novo | app `sistema-proxy` sem o caminho `/sistema` no domínio |
+| `/sistema` dá 502 | KingHost fora do ar ou plano cancelado |
 
 ## Deploy na KingHost
+
+> **Decisão de 22/12:** o site roda no [EasyPanel](#deploy-no-easypanel); a KingHost fica só com o DNS e com a Área do Associado antiga (`/sistema`). Esta seção fica como referência. **Atenção:** um app Python criado na raiz do domínio passa a atender o domínio inteiro, inclusive o `/sistema`, alguns minutos depois de criado. Em 22/12 isso tirou o site do ar por 6 minutos.
 
 A KingHost roda o site em Python (Apache com mod_wsgi), com o painel `/admin` funcionando no servidor. É o caminho principal. A versão estática fica de reserva, para o caso de o Python do domínio ser antigo demais.
 
@@ -269,6 +286,7 @@ docker-entrypoint.sh    Prepara o volume e abre mão do root
 Dockerfile, docker-compose.yml, .env.example
 redirecionamentos.txt   Endereços do site antigo (301)
 kinghost/               KingHost: entrada WSGI, recarga pelo CronJob, modelo do .htaccess
+sistema-proxy/          nginx que repassa /sistema para a KingHost (EasyPanel)
 GUIA-DO-PAINEL.md       Manual da equipe
 
 templates/              _base, páginas do site e admin/
@@ -460,4 +478,4 @@ Dependem da Copetro:
 14. Item "(31) 3201-4412, opção 2": em espera.
 15. Confirmar se o novo estatuto substitui o antigo (o arquivo antigo `EstatutoPDF.pdf` foi removido e pode ser recuperado pelo git).
 16. Imagens e direção da nova home (setor de petróleo); as fotos atuais são provisórias.
-17. Publicar na KingHost só depois de tudo aprovado (passo a passo em [Deploy na KingHost](#deploy-na-kinghost)).
+17. Domínio: hospedagem no EasyPanel, DNS na KingHost. **Não criar app Python na raiz do domínio na KingHost**: em 22/12 isso derrubou o site e o `/sistema` por 6 minutos.
