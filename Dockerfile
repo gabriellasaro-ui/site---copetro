@@ -18,7 +18,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
-COPY --chown=app:app app.py admin.py store.py gunicorn.conf.py docker-entrypoint.sh ./
+COPY --chown=app:app app.py admin.py store.py gunicorn.conf.py docker-entrypoint.sh redirecionamentos.txt ./
 COPY --chown=app:app templates/ templates/
 COPY --chown=app:app static/ static/
 COPY scripts/minificar.py scripts/minificar.py

@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 from datetime import date, datetime, timedelta
 
 from flask import (Flask, Response, abort, redirect, render_template, request,
@@ -22,7 +23,7 @@ TEMPLATES_DIR = os.path.join(BASE_DIR, "templates")
 STATIC_DIR = os.path.join(BASE_DIR, "static")
 
 # URL canônica do site. Em produção, defina SITE_URL no ambiente.
-SITE_URL = os.environ.get("SITE_URL", "https://www.copetro.com.br").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://copetro.org.br").rstrip("/")
 
 # Numero que recebe os formularios pelo WhatsApp: formato internacional, so digitos.
 # O padrao e o numero oficial da Copetro, (31) 3201-4412, que atende no WhatsApp Business.
@@ -277,6 +278,80 @@ def convenios():
 def ilicitudes():
     """Endereço antigo do canal de denúncias: mantém os links que já circulam."""
     return redirect("/canal-de-denuncias", code=301)
+
+
+# --------------------------------------------------------------------------
+# Endereços do site antigo (WordPress): 301 para as páginas novas
+# --------------------------------------------------------------------------
+REDIRECIONAMENTOS_FILE = os.path.join(BASE_DIR, "redirecionamentos.txt")
+PDF_ANTIGO = re.compile(r"^/wp-content/uploads/(?:.+/)?([^/]+\.pdf)$", re.IGNORECASE)
+
+
+def carregar_redirecionamentos():
+    """Lê redirecionamentos.txt e devolve ({origem: destino}, [(prefixo, destino)]).
+
+    O mesmo arquivo gera as regras do .htaccess da KingHost
+    (scripts/exportar_estatico.py): uma lista só para os dois jeitos de publicar.
+    """
+    exatos, prefixos = {}, []
+    try:
+        with open(REDIRECIONAMENTOS_FILE, encoding="utf-8") as fh:
+            for linha in fh:
+                partes = linha.split()
+                if len(partes) != 2 or partes[0].startswith("#"):
+                    continue
+                origem, destino = partes
+                if origem.endswith("/*"):
+                    prefixos.append((origem[:-1], destino))
+                else:
+                    exatos[origem.rstrip("/") or "/"] = destino
+    except OSError:
+        pass
+    return exatos, prefixos
+
+
+_REDIR_EXATOS, _REDIR_PREFIXOS = carregar_redirecionamentos()
+
+# Endereço único: www vai para o domínio principal e, com FORCAR_HTTPS=1, http vai
+# para https. Na KingHost com Python o .htaccess da www pode não valer, então o
+# próprio app cuida disso. FORCAR_HTTPS fica desligado até o HTTPS estar confirmado
+# no domínio (ligado antes disso, o site entra em laço de redirecionamento).
+_HOST_CANONICO = SITE_URL.split("://", 1)[-1].split("/", 1)[0].lower()
+FORCAR_HTTPS = os.environ.get("FORCAR_HTTPS", "0") == "1"
+
+
+@app.before_request
+def _endereco_canonico():
+    if request.path == "/healthz":
+        return None
+    host = request.host.lower()
+    if host == f"www.{_HOST_CANONICO}" or (
+            FORCAR_HTTPS and host == _HOST_CANONICO and not request.is_secure):
+        destino = request.full_path if request.query_string else request.path
+        return redirect(SITE_URL + destino, code=301)
+    return None
+
+
+@app.before_request
+def _enderecos_antigos():
+    """Leva os endereços antigos para os novos e tira a barra final (/ouvidoria/)."""
+    caminho = request.path
+    if caminho.startswith(("/admin", "/static/", "/media/")):
+        return None
+    # "/" + strip: também junta barras do início ("//outro-site.com/" viraria
+    # um redirecionamento para fora do site)
+    chave = "/" + caminho.strip("/")
+    destino = _REDIR_EXATOS.get(chave)
+    if destino is None:
+        destino = next((alvo for prefixo, alvo in _REDIR_PREFIXOS
+                        if caminho.startswith(prefixo)), None)
+    if destino is None:
+        pdf = PDF_ANTIGO.match(caminho)
+        if pdf and os.path.isfile(os.path.join(STATIC_DIR, "docs", pdf.group(1))):
+            destino = f"/static/docs/{pdf.group(1)}"
+    if destino is None and caminho != chave:
+        destino = chave + (f"?{request.query_string.decode()}" if request.query_string else "")
+    return redirect(destino, code=301) if destino else None
 
 
 @app.route("/regulamentacoes")

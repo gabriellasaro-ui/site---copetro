@@ -7,7 +7,7 @@
 
 {% block content %}
 
-<section class="section search-page">
+<section class="section search-page"{% if config.SITE_ESTATICO %} data-busca-estatica{% endif %}>
   <div class="container">
     <div class="search-head" data-reveal>
       <span class="eyebrow">Busca</span>

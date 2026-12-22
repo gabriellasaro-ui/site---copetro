@@ -585,6 +585,87 @@
     }
   });
 
+  /* ---------- Busca na versao estatica (KingHost) ----------
+     No site em Python a busca e feita no servidor. Na versao estatica gerada por
+     scripts/exportar_estatico.py, /busca e uma pagina fixa: o termo vem da URL e
+     os resultados saem do indice /busca-indice.json, com a mesma pontuacao do
+     servidor (titulo pesa mais que corpo). O texto entra por textContent: nada do
+     termo digitado vira HTML. */
+  var paginaBusca = document.querySelector("[data-busca-estatica]");
+  var termoBusca = paginaBusca ? (new URLSearchParams(window.location.search).get("q") || "").trim() : "";
+  if (paginaBusca && termoBusca.length >= 2) {
+    var semAcento = function (t) {
+      return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    };
+    var criar = function (tag, classe, texto) {
+      var el = document.createElement(tag);
+      if (classe) el.className = classe;
+      if (texto != null) el.textContent = texto;
+      return el;
+    };
+    var campoBusca = paginaBusca.querySelector("input[name=q]");
+    if (campoBusca) { campoBusca.value = termoBusca; campoBusca.removeAttribute("autofocus"); }
+    document.title = "Busca por \u201c" + termoBusca + "\u201d | Copetro";
+
+    fetch("/busca-indice.json")
+      .then(function (r) { return r.json(); })
+      .then(function (itens) {
+        var palavras = semAcento(termoBusca.toLowerCase()).split(/\s+/).filter(function (p) { return p.length > 1; });
+        var achados = [];
+        itens.forEach(function (item) {
+          var acertos = palavras.filter(function (p) { return item.b.indexOf(p) !== -1; }).length;
+          if (!acertos) return;
+          var noTitulo = palavras.filter(function (p) { return item.t.indexOf(p) !== -1; }).length;
+          achados.push({ peso: acertos * 10 + noTitulo * 5, item: item });
+        });
+        achados.sort(function (a, b) { return b.peso - a.peso; });
+
+        var cabeca = paginaBusca.querySelector(".search-head");
+        var vazio = paginaBusca.querySelector(".search-empty");
+        var contagem = criar("p", "search-count");
+        var forte = criar("strong", null, "\u201c" + termoBusca + "\u201d");
+        if (achados.length) {
+          contagem.appendChild(document.createTextNode(achados.length + (achados.length === 1 ? " resultado para " : " resultados para ")));
+        } else {
+          contagem.appendChild(document.createTextNode("Nenhum resultado para "));
+        }
+        contagem.appendChild(forte);
+        if (cabeca) cabeca.appendChild(contagem);
+
+        var bloco;
+        if (achados.length) {
+          bloco = criar("ul", "search-list");
+          achados.forEach(function (a) {
+            var li = criar("li", "search-result");
+            var link = criar("a");
+            link.href = a.item.url;
+            link.appendChild(criar("span", "search-result__tipo", a.item.tipo));
+            link.appendChild(criar("span", "search-result__titulo", a.item.titulo));
+            link.appendChild(criar("span", "search-result__resumo", a.item.resumo));
+            link.appendChild(criar("span", "search-result__url", "copetro.org.br" + a.item.url));
+            li.appendChild(link);
+            bloco.appendChild(li);
+          });
+        } else {
+          bloco = criar("div", "search-empty");
+          bloco.appendChild(criar("p", null, "Tente outra palavra ou use um destes atalhos:"));
+          var atalhos = criar("div", "btn-row");
+          atalhos.style.justifyContent = "center";
+          atalhos.style.marginTop = "1.4rem";
+          [["/emprestimo", "Empréstimo"], ["/ouvidoria", "Ouvidoria"],
+           ["/regulamentacoes", "Regulamentações"], ["/fale-conosco#faq", "Dúvidas frequentes"]
+          ].forEach(function (par) {
+            var a = criar("a", "btn btn--outline btn--sm", par[1]);
+            a.href = par[0];
+            atalhos.appendChild(a);
+          });
+          bloco.appendChild(atalhos);
+        }
+        if (vazio) vazio.parentNode.replaceChild(bloco, vazio);
+      })
+      .catch(function () { /* sem o indice, a pagina continua com os atalhos */ });
+  }
+
   /* ---------- Sombra no header apos rolar ---------- */
   var header = document.querySelector(".header");
   if (header) {

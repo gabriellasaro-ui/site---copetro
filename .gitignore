@@ -13,3 +13,6 @@ __pycache__/
 # gerados no build (scripts/minificar.py)
 static/css/*.min.css
 static/js/*.min.js
+
+# site estatico gerado para a KingHost (scripts/exportar_estatico.py)
+/dist/

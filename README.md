@@ -2,25 +2,26 @@
 
 Site institucional da **COPETRO, Cooperativa de Economia e Crédito Mútuo dos Petroleiros no Estado de Minas Gerais**, com foco em empréstimo.
 
-Flask + Jinja + CSS e JavaScript puros. Inclui painel de publicação de conteúdos, SEO/GEO, LGPD, acessibilidade auditada e deploy por Docker (EasyPanel).
+Flask + Jinja + CSS e JavaScript puros. Inclui painel de publicação de conteúdos, SEO/GEO, LGPD, acessibilidade auditada e deploy na KingHost (Python ou estático) ou por Docker (EasyPanel).
 
 ## Sumário
 
 1. [Rodando localmente](#rodando-localmente)
 2. [Deploy no EasyPanel](#deploy-no-easypanel)
-3. [Variáveis de ambiente](#variáveis-de-ambiente)
-4. [Painel de publicação](#painel-de-publicação)
-5. [Estrutura](#estrutura)
-6. [Rotas](#rotas)
-7. [Conteúdo e dados](#conteúdo-e-dados)
-8. [Formulários e WhatsApp](#formulários-e-whatsapp)
-9. [SEO e GEO](#seo-e-geo)
-10. [LGPD](#lgpd)
-11. [Segurança](#segurança)
-12. [Acessibilidade e auditorias](#acessibilidade-e-auditorias)
-13. [Performance](#performance)
-14. [Convenções de design](#convenções-de-design)
-15. [Pendências](#pendências)
+3. [Deploy na KingHost](#deploy-na-kinghost)
+4. [Variáveis de ambiente](#variáveis-de-ambiente)
+5. [Painel de publicação](#painel-de-publicação)
+6. [Estrutura](#estrutura)
+7. [Rotas](#rotas)
+8. [Conteúdo e dados](#conteúdo-e-dados)
+9. [Formulários e WhatsApp](#formulários-e-whatsapp)
+10. [SEO e GEO](#seo-e-geo)
+11. [LGPD](#lgpd)
+12. [Segurança](#segurança)
+13. [Acessibilidade e auditorias](#acessibilidade-e-auditorias)
+14. [Performance](#performance)
+15. [Convenções de design](#convenções-de-design)
+16. [Pendências](#pendências)
 
 ---
 
@@ -84,6 +85,122 @@ Backup: tudo que é editável está em `/data` (`posts.json`, `posts.json.bak`, 
 | Conteúdos somem a cada deploy | Volume `/data` não montado |
 | Canonical/sitemap com domínio errado | `SITE_URL` não definido |
 
+## Deploy na KingHost
+
+A KingHost roda o site em Python (Apache com mod_wsgi), com o painel `/admin` funcionando no servidor. É o caminho principal. A versão estática fica de reserva, para o caso de o Python do domínio ser antigo demais.
+
+| | **Python** (principal) | Site estático (reserva) |
+|---|---|---|
+| Requisito | Python **3.9 ou mais novo** no domínio (o Pillow 11 não instala antes disso; os tutoriais da KingHost ainda citam 3.6 e 3.7) | qualquer plano |
+| Painel `/admin` no servidor | sim | não: publica-se pelo computador e envia-se de novo |
+| Atualização | `git push` na `main` (Publicação via Git + CronJob) | gerar `dist/` e enviar por FTP |
+| Pasta `/sistema/` (Área do Associado antiga, PHP) | precisa de um ajuste da KingHost (passo 2) | continua funcionando |
+
+### Python (caminho principal)
+
+Como fica o servidor:
+
+```
+/home/<usuario>/
+  apps_wsgi/copetro.wsgi    criado pelo painel; recebe o conteúdo de kinghost/copetro.wsgi
+  apps_wsgi/copetro/        o repositório (Publicação via Git)
+  .virtualenv/copetro/      bibliotecas (venv)
+  copetro.env               senha do painel e chave secreta (fora do Git)
+  copetro-data/             conteúdos e imagens publicados no /admin (faça backup)
+  www/sistema/              Área do Associado antiga (PHP), intocada
+```
+
+O `.wsgi` descobre essas pastas pelo próprio nome e lugar: se a aplicação tiver outro nome no painel, as pastas acompanham (`apps_wsgi/<nome>/`, `.virtualenv/<nome>/`, `<nome>.env`, `<nome>-data/`).
+
+**Primeira publicação**
+
+1. **Backup.** Painel → *Backup* ou *Download Hospedagem*. Guarde também o banco do WordPress.
+2. **Python no domínio.** A seção *Python* aparece no painel do domínio quando o servidor dele tem Python. Se não aparecer, abra um chamado (Categoria *Migração*, Subcategoria *Quero trocar de plataforma*) pedindo:
+   - Python 3.9 ou mais novo, com mod_wsgi, para `copetro.org.br`;
+   - a aplicação atendendo a **raiz do domínio** (`copetro.org.br/`), e não um subdomínio;
+   - que `/sistema/` continue servido pela pasta `www/sistema` em PHP, se a Área do Associado antiga ainda for usada.
+3. **Criar a aplicação.** Painel → *Python* → *Django* → *Criar uma nova aplicação*. Nome `copetro`, Framework `*Outros`. O painel cria `apps_wsgi/copetro.wsgi` e a pasta `apps_wsgi/copetro/`.
+4. **Código.** Painel → *Publicação via GIT* → *Habilitar* → GitHub → autorize. Repositório `gabriellasaro-ui/site---copetro`, branch `main`, diretório `/apps_wsgi/copetro/` (na primeira vez a pasta precisa estar vazia). Sem Git, envie o repositório por FTP para a mesma pasta.
+5. **Bibliotecas**, pelo SSH:
+   ```bash
+   python3 -V                                     # precisa ser 3.9 ou mais novo
+   python3 -m venv ~/.virtualenv/copetro
+   ~/.virtualenv/copetro/bin/pip install --upgrade pip
+   ~/.virtualenv/copetro/bin/pip install -r ~/apps_wsgi/copetro/requirements.txt
+   ```
+   O venv tem de ser da mesma versão do Python do mod_wsgi. Se não for, o `~/error.log` diz qual versão usar.
+6. **Senha e chave.** Crie `~/copetro.env` (gere os valores com os comandos de [Variáveis de ambiente](#variáveis-de-ambiente)) e proteja com `chmod 600 ~/copetro.env`:
+   ```
+   ADMIN_PASSWORD_HASH=...
+   SECRET_KEY=...
+   ```
+7. **Entrada do site.** `cp ~/apps_wsgi/copetro/kinghost/copetro.wsgi ~/apps_wsgi/copetro.wsgi`
+8. **Ligar.** `sh ~/apps_wsgi/copetro/kinghost/recarregar.sh --forcar` (instala as bibliotecas, gera o CSS e o JS minificados e recarrega).
+9. **SSL.** Painel → *Certificados SSL*: ative para `copetro.org.br` e `www.copetro.org.br`. Quando `https://copetro.org.br` abrir, acrescente `FORCAR_HTTPS=1` ao `~/copetro.env` e rode `touch ~/apps_wsgi/copetro.wsgi`. Antes disso, não: o site entraria em laço de redirecionamento.
+10. **Atualização automática.** Painel → *CronJob*, a cada 5 minutos: `sh /home/<usuario>/apps_wsgi/copetro/kinghost/recarregar.sh`. A partir daí, um `git push` na `main` chega ao ar em até uns 5 minutos: a Publicação via Git traz o código e o CronJob recarrega o site.
+11. **WordPress.** Com o site novo no ar, mova os arquivos do WordPress para fora da `www`: `wp-admin/`, `wp-content/`, `wp-includes/`, os `wp-*.php`, `index.php`, `xmlrpc.php`, `license.txt`, `readme.html` e o `.htaccess` antigo. **Não mexa em `sistema/`.** Depois confira se `/sistema/` ainda abre: se quebrar, devolva os arquivos, porque o sistema pode depender deles.
+12. **Conferir:**
+
+| Teste | Esperado |
+|---|---|
+| `https://copetro.org.br/` | home com fontes e imagens |
+| `/healthz` | `ok` |
+| `/admin` | tela de login |
+| `http://www.copetro.org.br/emprestimo` | vai para `https://copetro.org.br/emprestimo` |
+| `/emprestimo/` | vai para `/emprestimo` |
+| `/quem-somos`, `/localizacao` | vão para `/a-copetro` e `/onde-estamos` |
+| `/wp-content/uploads/2022/01/CODIGOETICARev02.pdf` | vai para `/static/docs/CODIGOETICARev02.pdf` |
+| `/busca?q=emprestimo` | lista de resultados |
+| `/robots.txt`, `/sitemap.xml` | endereços com `https://copetro.org.br` |
+| `/sistema/` | **login antigo, igual a antes** |
+| DevTools → Rede → documento da home | `Content-Security-Policy` e `Strict-Transport-Security` |
+
+| Sintoma | Causa provável |
+|---|---|
+| Erro 500 | a causa está em `~/error.log` |
+| `error.log`: "precisa de Python 3.9" | o mod_wsgi do domínio usa Python antigo: peça a versão nova ou use o site estático |
+| `error.log`: "não foi criado com o python3.x" | venv de outra versão: recrie com o comando da mensagem |
+| `ModuleNotFoundError` | bibliotecas não instaladas no venv (passo 5) |
+| `/admin` dá 404 | `~/copetro.env` sem `ADMIN_PASSWORD_HASH`, ou fora da pasta do usuário |
+| Login do painel não "pega" | site aberto por `http://`: o cookie do painel só vale em HTTPS |
+| Laço de redirecionamento | `FORCAR_HTTPS=1` sem HTTPS funcionando: tire a linha e rode `touch` no `.wsgi` |
+| Mudança não aparece | o CronJob não rodou: `sh ~/apps_wsgi/copetro/kinghost/recarregar.sh --forcar` |
+| `/sistema/` some | a aplicação Python tomou o domínio inteiro: peça à KingHost o ajuste do passo 2 |
+
+Os redirecionamentos do site antigo, o `www` → `copetro.org.br` e os cabeçalhos de segurança são feitos pelo próprio Flask, sem depender de `.htaccess`. O backup que importa é o de `~/copetro-data/` (`posts.json`, `uploads/`, `admin.log`). O limite de tentativas de login do painel vive na memória de cada processo: se o mod_wsgi abrir vários processos, o limite vale por processo.
+
+### Site estático (reserva)
+
+Para o caso de o domínio não ter Python 3.9 ou mais novo.
+
+```bash
+pip install -r requirements.txt
+python scripts/exportar_estatico.py                 # gera a pasta dist/
+python scripts/exportar_estatico.py --servir 6020   # gera e abre a prévia em http://127.0.0.1:6020
+```
+
+O script minifica CSS e JS, gera cada página pelo próprio Flask (o HTML é idêntico ao do site em Python), o índice da busca (`busca-indice.json`, a busca roda no navegador com o mesmo resultado do servidor), a página 404 e o `.htaccess` (a partir de [`kinghost/htaccess.modelo`](kinghost/htaccess.modelo)). No fim confere se todo link interno tem página, arquivo ou redirecionamento: se algo faltar, mostra **ATENÇÃO** e sai com código 1. A prévia imita o `.htaccess` (URLs sem `.html`, 301, 404), mas não substitui o teste no servidor.
+
+O `.htaccess` gerado faz: HTTPS e `www` → `https://copetro.org.br` (com a regra da KingHost para não entrar em laço atrás do proxy), URLs sem `.html` e sem barra final, `/conteudos/<slug>` e `/lp/<pagina>`, os redirecionamentos do site antigo, os mesmos cabeçalhos de segurança do app Python, cache de 30 dias para CSS/JS/imagens e compressão. Nada disso vale para a pasta `/sistema/`.
+
+**Publicar:** passos 1 (backup), 9 (SSL, sem a parte do `FORCAR_HTTPS`) e 11 (WordPress) do caminho Python; depois envie todo o conteúdo de `dist/` para dentro da `www` (ative "mostrar arquivos ocultos" no FTP para o `.htaccess` ir junto) e confira com a mesma tabela, menos `/healthz` e `/admin`.
+
+| Sintoma | Causa provável |
+|---|---|
+| Erro 500 em todas as páginas | o plano recusa alguma linha do `.htaccess`; o log de erros do painel diz qual |
+| `/emprestimo` dá 404, mas `/emprestimo.html` abre | o `.htaccess` não foi enviado (arquivo oculto) |
+| Laço de redirecionamento | HTTPS do painel e regra do `.htaccess` em conflito; confira o SSL do domínio |
+
+**Atualizar:** gere de novo e envie `dist/` por cima. Páginas que deixaram de existir continuam no servidor até serem apagadas à mão.
+
+**Publicar um conteúdo** (não há `/admin` no servidor): abra o painel no computador (veja [Rodando localmente](#rodando-localmente)), publique, gere com `python scripts/exportar_estatico.py --dados data` e envie `dist/` de novo. A pasta `data/` do computador passa a ser a fonte dos conteúdos: faça backup dela. Sem `--dados data`, o site sai só com os conteúdos do repositório.
+
+### Endereços do site antigo
+
+[`redirecionamentos.txt`](redirecionamentos.txt) lista os endereços do WordPress e o destino de cada um (`origem destino` por linha; `/*` no fim da origem vale para tudo que começa assim). O mesmo arquivo serve ao Flask (KingHost com Python, EasyPanel ou qualquer outra hospedagem) e ao `.htaccess` do site estático. As notícias migradas vão para `/conteudos/<slug>`; as demais, para `/conteudos`. PDFs em `/wp-content/uploads/...` vão para `/static/docs/` quando o nome é o mesmo. `/sistema` fica de fora de propósito.
+
+Para incluir um endereço: acrescente a linha e publique (no Python, o CronJob recarrega; no estático, gere e envie de novo).
+
 ---
 
 ## Variáveis de ambiente
@@ -92,7 +209,7 @@ Modelo comentado em [`.env.example`](.env.example).
 
 | Variável | Padrão | Função |
 |---|---|---|
-| `SITE_URL` | `https://www.copetro.com.br` | URL pública sem barra final. Canonical, Open Graph, JSON-LD, sitemap, llms.txt. **Defina em produção.** |
+| `SITE_URL` | `https://copetro.org.br` | URL pública sem barra final. Canonical, Open Graph, JSON-LD, sitemap, llms.txt. |
 | `ADMIN_PASSWORD_HASH` | vazio | Hash da senha do painel (preferível). |
 | `ADMIN_PASSWORD` | vazio | Senha em texto. Sem uma das duas, `/admin` responde 404. |
 | `SECRET_KEY` | derivada da senha | Assinatura das sessões do painel. |
@@ -105,6 +222,7 @@ Modelo comentado em [`.env.example`](.env.example).
 | `WEB_CONCURRENCY` / `WEB_THREADS` | `1` / `8` | Processos e threads do gunicorn. |
 | `LOG_LEVEL` | `info` | Nível de log. |
 | `ASSET_MIN` | `1` | `0` serve CSS/JS sem minificar. |
+| `FORCAR_HTTPS` | `0` | `1` leva `http://` para `https://`. Ligue só depois de o HTTPS funcionar no domínio. O `www` sempre vai para o endereço de `SITE_URL`. |
 
 Gerar hash e chave:
 
@@ -149,6 +267,8 @@ store.py                Posts e imagens (volume)
 gunicorn.conf.py        Servidor
 docker-entrypoint.sh    Prepara o volume e abre mão do root
 Dockerfile, docker-compose.yml, .env.example
+redirecionamentos.txt   Endereços do site antigo (301)
+kinghost/               KingHost: entrada WSGI, recarga pelo CronJob, modelo do .htaccess
 GUIA-DO-PAINEL.md       Manual da equipe
 
 templates/              _base, páginas do site e admin/
@@ -158,7 +278,8 @@ static/fonts/           Poppins e Inter auto-hospedadas
 static/img/             Logo, fotos WebP, hero, og-image, posts/ (semente)
 static/docs/            PDFs de políticas e manuais
 static/data/            posts.json (semente), documentos.json, convenios.json
-scripts/                auditar_seo.py, minificar.py, extrair_posts.py, baixar_documentos.py
+scripts/                exportar_estatico.py, auditar_seo.py, minificar.py, extrair_posts.py,
+                        baixar_documentos.py
 fontes/                 Material de trabalho (banners e imagens originais).
                         Fora da imagem Docker e da URL pública.
 ```
@@ -187,6 +308,7 @@ fontes/                 Material de trabalho (banners e imagens originais).
 | `/media/<arquivo>` | Imagens enviadas pelo painel |
 | `/healthz` | Saúde (Docker/EasyPanel) |
 | `/robots.txt`, `/sitemap.xml`, `/llms.txt` | Gerados |
+| Endereços do WordPress | 301 para a página nova ([lista](redirecionamentos.txt)) |
 
 **Nova página:** crie o template, acrescente uma linha em `PAGES` (`app.py`) e, se houver sinônimos de busca, em `BUSCA_EXTRA`. Sitemap, llms.txt e busca se atualizam. Se o template depender de contexto da view, inclua o nome em `TEMPLATES_COM_CONTEXTO`, senão a rota curinga `/<slug>` o serve vazio.
 
@@ -322,7 +444,7 @@ Poppins nos títulos, Inter no corpo.
 
 Dependem da Copetro:
 
-1. `SITE_URL`, senha do painel e `SECRET_KEY` de produção.
+1. Senha do painel e `SECRET_KEY` de produção (só no caminho com Python).
 2. **Governança** (`/a-copetro#conselheiros`): conferir a grafia de "Martinho Olveira Linhares" e se os nomes levam acento (estão sem acento, como no documento da Copetro); enviar o texto sobre o processo de escolha da Diretoria Executiva (hoje resumido dos arts. 37 e 42 do estatuto).
 3. **Nome e e-mail do Encarregado (DPO)** (item da Política de Privacidade).
 4. **Taxas das modalidades:** crédito emergencial, antecipação de 13º e antecipação de PLR saíram do site em 21/12 até a Copetro redefinir as taxas. Em destaque: sazonais (material escolar, renovação de matrícula, IPTU e IPVA, com a mesma taxa e condições), imposto de renda, reforma e construção e parcela única (incluída em 22/12). Pessoal e educação seguem como outras modalidades.
@@ -333,9 +455,9 @@ Dependem da Copetro:
 9. Confirmar que o número 553132014412 está no WhatsApp Business.
 10. Enviar o sitemap ao Search Console e validar o JSON-LD.
 11. Teste em Safari/iOS e Android reais (só foi testado em Chromium emulado).
-12. Primeiro build Docker no EasyPanel.
+12. Primeira publicação na KingHost: confirmar a versão do Python do domínio (3.9 ou mais novo) e se a Área do Associado antiga em `/sistema/` ainda é usada.
 13. **Canal de ilicitudes:** confirmar número (3889-7755 ou 3889-7155) e nome. Mudar só em `CONTATOS` (`app.py`); o manual em PDF do canal ainda traz 3889-7155.
 14. Item "(31) 3201-4412, opção 2": em espera.
 15. Confirmar se o novo estatuto substitui o antigo (o arquivo antigo `EstatutoPDF.pdf` foi removido e pode ser recuperado pelo git).
 16. Imagens e direção da nova home (setor de petróleo); as fotos atuais são provisórias.
-17. Domínio na King Host: apontar só depois de tudo aprovado.
+17. Publicar na KingHost só depois de tudo aprovado (passo a passo em [Deploy na KingHost](#deploy-na-kinghost)).
